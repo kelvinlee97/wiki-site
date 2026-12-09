@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>Working with AI · Kelvin's LLM Wiki</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto Sans SC:wght@400;700&amp;family=Noto Sans SC:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Kelvin's LLM Wiki"/><meta property="og:title" content="Working with AI · Kelvin's LLM Wiki"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Working with AI · Kelvin's LLM Wiki"/><meta name="twitter:description" content="人和 AI 怎么共事：野心的层级和类型、模型当编辑而不是作者、把自动化拆成目标加过程、用 routine 和 bot 把它跑起来，以及相关人物。各小节由原来独立的页面并入后压缩过一次，细节和例子在 Source 页。 Four types of ambition Felix Rieseberg 的教程框架，讲用模型时「如何」更有野心：Speed（更少时间做同样的事）、Altitude（瞄准结果而不是任务）、Depth（用领域顶尖专家的仪器和数据）、Range（借用表面用不到的其他领域的方法）。他跳过大家已懂的 Speed；Addy Osmani 后来把 Speed 做成倍数式的 Ambitio..."/><meta property="og:description" content="人和 AI 怎么共事：野心的层级和类型、模型当编辑而不是作者、把自动化拆成目标加过程、用 routine 和 bot 把它跑起来，以及相关人物。各小节由原来独立的页面并入后压缩过一次，细节和例子在 Source 页。 Four types of ambition Felix Rieseberg 的教程框架，讲用模型时「如何」更有野心：Speed（更少时间做同样的事）、Altitude（瞄准结果而不是任务）、Depth（用领域顶尖专家的仪器和数据）、Range（借用表面用不到的其他领域的方法）。他跳过大家已懂的 Speed；Addy Osmani 后来把 Speed 做成倍数式的 Ambitio..."/><meta property="og:image:alt" content="人和 AI 怎么共事：野心的层级和类型、模型当编辑而不是作者、把自动化拆成目标加过程、用 routine 和 bot 把它跑起来，以及相关人物。各小节由原来独立的页面并入后压缩过一次，细节和例子在 Source 页。 Four types of ambition Felix Rieseberg 的教程框架，讲用模型时「如何」更有野心：Speed（更少时间做同样的事）、Altitude（瞄准结果而不是任务）、Depth（用领域顶尖专家的仪器和数据）、Range（借用表面用不到的其他领域的方法）。他跳过大家已懂的 Speed；Addy Osmani 后来把 Speed 做成倍数式的 Ambitio..."/><meta property="og:image" content="https://wiki.kelvin.ink/static/og-image.png"/><meta property="og:image:url" content="https://wiki.kelvin.ink/static/og-image.png"/><meta name="twitter:image" content="https://wiki.kelvin.ink/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="wiki.kelvin.ink"/><meta property="og:url" content="https://wiki.kelvin.ink/topics/Working-with-AI"/><meta property="twitter:url" content="https://wiki.kelvin.ink/topics/Working-with-AI"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="人和 AI 怎么共事：野心的层级和类型、模型当编辑而不是作者、把自动化拆成目标加过程、用 routine 和 bot 把它跑起来，以及相关人物。各小节由原来独立的页面并入后压缩过一次，细节和例子在 Source 页。 Four types of ambition Felix Rieseberg 的教程框架，讲用模型时「如何」更有野心：Speed（更少时间做同样的事）、Altitude（瞄准结果而不是任务）、Depth（用领域顶尖专家的仪器和数据）、Range（借用表面用不到的其他领域的方法）。他跳过大家已懂的 Speed；Addy Osmani 后来把 Speed 做成倍数式的 Ambitio..."/><meta name="generator" content="Quartz"/><link href="../index.css" rel="stylesheet" type="text/css" spa-preserve/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  padding: 2rem;
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL2hvbWUvcnVubmVyL3dvcmsvbGxtLXdpa2kvbGxtLXdpa2kvLnF1YXJ0ei9xdWFydHovY29tcG9uZW50cy9zdHlsZXMiLCJzb3VyY2VzIjpbIm1lcm1haWQuaW5saW5lLnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFO0VBQ0E7O0FBR0Y7RUFDRTtFQUNBOztBQUdGO0VBQ0U7OztBQUtGO0VBQ0U7RUFDQTs7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7O0FBSUY7RUFDRTtFQUNBO0VBQ0EiLCJzb3VyY2VzQ29udGVudCI6WyIuZXhwYW5kLWJ1dHRvbiB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgZGlzcGxheTogZmxleDtcbiAgZmxvYXQ6IHJpZ2h0O1xuICBwYWRkaW5nOiAwLjRyZW07XG4gIG1hcmdpbjogMC4zcmVtO1xuICByaWdodDogMDsgLy8gTk9URTogcmlnaHQgd2lsbCBiZSBzZXQgaW4gbWVybWFpZC5pbmxpbmUudHNcbiAgY29sb3I6IHZhcigtLWdyYXkpO1xuICBib3JkZXItY29sb3I6IHZhcigtLWRhcmspO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gIGJvcmRlcjogMXB4IHNvbGlkO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIG9wYWNpdHk6IDA7XG4gIHRyYW5zaXRpb246IDAuMnM7XG5cbiAgJiA+IHN2ZyB7XG4gICAgZmlsbDogdmFyKC0tbGlnaHQpO1xuICAgIGZpbHRlcjogY29udHJhc3QoMC4zKTtcbiAgfVxuXG4gICY6aG92ZXIge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBib3JkZXItY29sb3I6IHZhcigtLXNlY29uZGFyeSk7XG4gIH1cblxuICAmOmZvY3VzIHtcbiAgICBvdXRsaW5lOiAwO1xuICB9XG59XG5cbnByZSB7XG4gICY6aG92ZXIgPiAuZXhwYW5kLWJ1dHRvbiB7XG4gICAgb3BhY2l0eTogMTtcbiAgICB0cmFuc2l0aW9uOiAwLjJzO1xuICB9XG59XG5cbiNtZXJtYWlkLWNvbnRhaW5lciB7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgY29udGFpbjogbGF5b3V0O1xuICB6LWluZGV4OiA5OTk7XG4gIGxlZnQ6IDA7XG4gIHRvcDogMDtcbiAgd2lkdGg6IDEwMHZ3O1xuICBoZWlnaHQ6IDEwMHZoO1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBkaXNwbGF5OiBub25lO1xuICBiYWNrZHJvcC1maWx0ZXI6IGJsdXIoNHB4KTtcbiAgYmFja2dyb3VuZDogcmdiYSgwLCAwLCAwLCAwLjUpO1xuXG4gICYuYWN0aXZlIHtcbiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7XG4gIH1cblxuICAmID4gI21lcm1haWQtc3BhY2Uge1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tbGlnaHQpO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgdG9wOiA1MCU7XG4gICAgbGVmdDogNTAlO1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlKC01MCUsIC01MCUpO1xuICAgIGhlaWdodDogODB2aDtcbiAgICB3aWR0aDogODB2dztcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRlbnQge1xuICAgICAgcGFkZGluZzogMnJlbTtcbiAgICAgIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgICAgIHRyYW5zZm9ybS1vcmlnaW46IDAgMDtcbiAgICAgIHRyYW5zaXRpb246IHRyYW5zZm9ybSAwLjFzIGVhc2U7XG4gICAgICBvdmVyZmxvdzogdmlzaWJsZTtcbiAgICAgIG1pbi1oZWlnaHQ6IDIwMHB4O1xuICAgICAgbWluLXdpZHRoOiAyMDBweDtcblxuICAgICAgcHJlIHtcbiAgICAgICAgbWFyZ2luOiAwO1xuICAgICAgICBib3JkZXI6IG5vbmU7XG4gICAgICB9XG5cbiAgICAgIHN2ZyB7XG4gICAgICAgIG1heC13aWR0aDogbm9uZTtcbiAgICAgICAgaGVpZ2h0OiBhdXRvO1xuICAgICAgfVxuICAgIH1cblxuICAgICYgPiAubWVybWFpZC1jb250cm9scyB7XG4gICAgICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gICAgICBib3R0b206IDIwcHg7XG4gICAgICByaWdodDogMjBweDtcbiAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICBnYXA6IDhweDtcbiAgICAgIHBhZGRpbmc6IDhweDtcbiAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICBib3JkZXItcmFkaXVzOiA2cHg7XG4gICAgICBib3gtc2hhZG93OiAwIDJweCA0cHggcmdiYSgwLCAwLCAwLCAwLjEpO1xuICAgICAgei1pbmRleDogMjtcblxuICAgICAgLm1lcm1haWQtY29udHJvbC1idXR0b24ge1xuICAgICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgICAgICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgICAgICAgd2lkdGg6IDMycHg7XG4gICAgICAgIGhlaWdodDogMzJweDtcbiAgICAgICAgcGFkZGluZzogMDtcbiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHQpO1xuICAgICAgICBjb2xvcjogdmFyKC0tZGFyayk7XG4gICAgICAgIGJvcmRlci1yYWRpdXM6IDRweDtcbiAgICAgICAgY3Vyc29yOiBwb2ludGVyO1xuICAgICAgICBmb250LXNpemU6IDE2cHg7XG4gICAgICAgIGZvbnQtZmFtaWx5OiB2YXIoLS1ib2R5Rm9udCk7XG4gICAgICAgIHRyYW5zaXRpb246IGFsbCAwLjJzIGVhc2U7XG5cbiAgICAgICAgJjpob3ZlciB7XG4gICAgICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgICAgfVxuXG4gICAgICAgICY6YWN0aXZlIHtcbiAgICAgICAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMXB4KTtcbiAgICAgICAgfVxuXG4gICAgICAgIC8vIFN0eWxlIHRoZSByZXNldCBidXR0b24gZGlmZmVyZW50bHlcbiAgICAgICAgJjpudGgtY2hpbGQoMikge1xuICAgICAgICAgIHdpZHRoOiBhdXRvO1xuICAgICAgICAgIHBhZGRpbmc6IDAgMTJweDtcbiAgICAgICAgICBmb250LXNpemU6IDE0cHg7XG4gICAgICAgIH1cbiAgICAgIH1cbiAgICB9XG4gIH1cbn1cbiJdfQ== */</style><script src="../prescript.js" type="application/javascript" spa-preserve></script><script type="application/javascript" spa-preserve>const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://wiki.kelvin.ink/index.xml"/></head><body data-slug="topics/Working-with-AI"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="..">Kelvin's LLM Wiki</a></h2><div class="spacer mobile-only"></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 1rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-105"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-105" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../topics/">topics</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Working with AI</a></div></nav><h1 class="article-title">Working with AI</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-09T00:00:00.000Z">2026年12月09日</time><span>14分钟阅读</span></p></div></div><article class="popover-hint"><p>人和 AI 怎么共事：野心的层级和类型、模型当编辑而不是作者、把自动化拆成目标加过程、用 routine 和 bot 把它跑起来，以及相关人物。各小节由原来独立的页面并入后压缩过一次，细节和例子在 Source 页。</p>
+<h2 id="four-types-of-ambition">Four types of ambition<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#four-types-of-ambition" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Felix Rieseberg 的教程框架，讲用模型时「如何」更有野心：Speed（更少时间做同样的事）、Altitude（瞄准结果而不是任务）、Depth（用领域顶尖专家的仪器和数据）、Range（借用表面用不到的其他领域的方法）。他跳过大家已懂的 Speed；Addy Osmani 后来把 Speed 做成倍数式的 <a href="../topics/Working-with-AI#ambition-ladder" class="internal alias" data-slug="topics/Working-with-AI">Ambition ladder</a> 并引用了它 <a href="../sources/Felix-Rieseberg---How-to-be-more-ambitious" class="internal alias" data-slug="sources/Felix-Rieseberg---How-to-be-more-ambitious">Felix Rieseberg - How to be more ambitious</a> <a href="../sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck" class="internal alias" data-slug="sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck">Addy Osmani - Your ambition is your agent’s bottleneck</a>。</p>
+<ul>
+<li>Altitude：问接下来该发生什么（目标之上的目标），如从「修好崩溃」到「让应用保持不崩溃」；适合有最终结果的工作而不是创意工作，持久的 workflow 通常要先改变工作流程（崩溃报告、版本到 commit 的映射、能复现修复的机器）。</li>
+<li>Depth：坚持用同样的仪器（数据库和统计模型，而不是 markdown 表格），给原始数据让模型对抗地检查假设，把不合理的目标当合理；不让模型评判自己，用外部评判者，最好是它能运行的工具。这和 <a href="../concepts/Eval" class="internal" data-slug="concepts/Eval">Eval</a>、<a href="../concepts/Agent-loop" class="internal alias" data-slug="concepts/Agent-loop">Agent loop</a> 的规则一致，他标注是 2026 年 10 月的建议。</li>
+<li>Range：引入更多领域，常用多 agent（<a href="../concepts/Subagent" class="internal alias" data-slug="concepts/Subagent">subagent</a>）；技巧是把名词换成动词、「组建团队」找方法而不是角色扮演（不要让模型像做空者那样写，而要让它做做空者会做的事）。四种类型都需要能安装软件的电脑和对数据的访问，如 <a href="../topics/Agent-harness#mcp" class="internal alias" data-slug="topics/Agent-harness">MCP</a> connector。</li>
+<li>Self-efficacy：这份教程存在，是因为人被自己认为可能的东西束缚；三个 hack：把困难当可能、看别人做到、允许失败。例子来自他自己和同事，没有度量，Locke 和 Latham 的研究也没核实 <a href="../sources/Felix-Rieseberg---How-to-be-more-ambitious" class="internal alias" data-slug="sources/Felix-Rieseberg---How-to-be-more-ambitious">Felix Rieseberg - How to be more ambitious</a>。</li>
+<li>「挑不合理的目标并告诉模型它们合理」正是 Addy 的「两个估算」问题 <a href="../topics/Working-with-AI#ambition-ladder" class="internal alias" data-slug="topics/Working-with-AI">Ambition ladder</a>；后来讲写作的文章把初稿留给人，符合他「altitude 对创意工作不如对结果工作」的早先论断 <a href="../sources/Felix-Rieseberg---The-slop-machine-is-a-great-editor" class="internal alias" data-slug="sources/Felix-Rieseberg---The-slop-machine-is-a-great-editor">Felix Rieseberg - The slop machine is a great editor</a>（见 <a href="../topics/Working-with-AI#model-as-editor" class="internal alias" data-slug="topics/Working-with-AI">Model as editor</a>）。</li>
+</ul>
+<h2 id="ambition-ladder">Ambition ladder<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#ambition-ladder" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Addy Osmani 关于该向编码 agent 要多少的框架：选一个倍数（2x、5x、10x、100x），每多一个零就找出并消除一个新瓶颈；一个目标的 10 倍或 100 倍版本往往是今天的模型够得着的，团队却被自己和模型的估算以及验证、决策、砍项目卡住 <a href="../sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck" class="internal alias" data-slug="sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck">Addy Osmani - Your ambition is your agent’s bottleneck</a>。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>倍数</th><th>在做什么</th><th>必须改变</th><th>瓶颈移动</th></tr></thead><tbody><tr><td>2x</td><td>同样的事更快</td><td>工具</td><td>打字 → review</td></tr><tr><td>5x</td><td>换种方式、并行</td><td>流程</td><td>review → 协调</td></tr><tr><td>10x</td><td>做不同的事</td><td>验证</td><td>协调 → 检查</td></tr><tr><td>100x</td><td>问不同的问题</td><td>决策</td><td>检查 → 判断和品味</td></tr></tbody></table></div>
+<ul>
+<li>不能跳过某一级的检查。到达测试：同时建三到五样且几乎无回滚是 5x；多数改动不经逐行 review 就 merge 而回滚率不升是 10x；实验达预设阈值、没人为结果争论是 100x。每个零用信号挣来：回滚率（验证）、从证据到决定的时间（决策）、按时砍掉的比例，并维护 <code>IMPOSSIBLE.md</code> 在每个新模型时重跑 <a href="../sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck" class="internal alias" data-slug="sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck">Addy Osmani - Your ambition is your agent’s bottleneck</a>。</li>
+<li>两个估算：任务限定了你对 agent 的了解，模型还继承人类对时长的估算，办法是更大的目标加清晰的「完成」定义；「10x validated production」要验证并砍掉不值得交付的东西（自动拒绝、安全曝光、真实信号、写下来的「好」的规格）；「除以 30」练习把约束分成真实、继承来的和验证约束；agent 解决不了客户注意力、决策节奏和品味，做完没交付的是库存。</li>
+<li>观察：Addy 说大多数团队处于 2x 却以为在 10x、跳过验证后认定 AI 产出 slop，没有数据。厂商 playbook 有同样的瓶颈移动论点 <a href="../sources/Anthropic---AI-native-SDLC-playbook" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Anthropic - AI-native SDLC playbook</a>；Addy 早先的文章对无人值守的循环更怀疑，这里同样的限制成了要建设的东西 <a href="../sources/Addy-Osmani---Loop-Engineering" class="internal alias" data-slug="sources/Addy-Osmani---Loop-Engineering">Addy Osmani - Loop Engineering</a>；回滚率的第一个实践者数字是 Grok Bot 团队一个月 11,000 个 PR、回滚约 0.5% <a href="../sources/AI-Engineer---Lauren-Tan---All-code-is-slop" class="internal alias" data-slug="sources/AI-Engineer---Lauren-Tan---All-code-is-slop">AI Engineer - Lauren Tan - All code is slop</a>。Felix 的四种类型是另三面（见 <a href="../topics/Working-with-AI#four-types-of-ambition" class="internal alias" data-slug="topics/Working-with-AI">Four types of ambition</a>）。</li>
+</ul>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Contradiction </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><a href="../sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck" class="internal alias" data-slug="sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck">Addy Osmani - Your ambition is your agent’s bottleneck</a> 说回滚率不升、多数改动不经逐行 review 就 merge 即到 10x；<a href="../sources/Anthropic---AI-native-SDLC-playbook" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Anthropic - AI-native SDLC playbook</a> 则在 merge 关卡保留人类 code owner，并建议从两三个并行会话开始，因为 review 带宽是上限。见 <a href="../concepts/AI-native-SDLC" class="internal alias" data-slug="concepts/AI-native-SDLC">AI-native SDLC</a>。</p>
+</div>
+</blockquote>
+<h2 id="model-as-editor">Model as editor<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#model-as-editor" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>在人写的文字上用语言模型的方式：当思考伙伴和编辑，而不是初稿作者。<a href="../topics/Working-with-AI#felix-rieseberg" class="internal alias" data-slug="topics/Working-with-AI">Felix Rieseberg</a> 认为没有实验室解决了写作，一次性生成文档是用错工具 <a href="../sources/Felix-Rieseberg---The-slop-machine-is-a-great-editor" class="internal alias" data-slug="sources/Felix-Rieseberg---The-slop-machine-is-a-great-editor">Felix Rieseberg - The slop machine is a great editor</a>。</p>
+<ul>
+<li>流程：先让模型复述凌乱想法、提出被忽略的视角、以怀疑读者挑战你（先不写正文，这一步最改变质量）；大纲先自己写免得被带偏；脏草稿留给人，因为写作是他思考的方式；编辑在没参与撰写的新会话里做，删约 10%、标出含糊和空洞铺垫句，重要段落要变体而不是重写。用没写草稿的会话就是 <a href="../concepts/Agent-loop" class="internal alias" data-slug="concepts/Agent-loop">Agent loop</a> 里的 maker-checker 分离。</li>
+<li>为什么模型当作者还落后：没有像代码那样的测试套件，训练靠人类偏好评分，大规模评分偏爱熟悉、讨喜的文字，一次评一个回答看不出千篇一律的「电梯音乐」感（见 <a href="../concepts/Eval" class="internal" data-slug="concepts/Eval">Eval</a>）。这是实践者工作流而不是写作 eval，评分者偏差的论文没核实。</li>
+<li>对照：Addy 把写下来的「好」的规格当作「AI 产出 slop」缺失的一层，Lauren Tan 的 slop 是未验证的代码、回应是确定性检查，Felix 的 slop 是电梯音乐式的文字、没有对应的测试；两种诊断并列，wiki 也还没有第二份来源在长文写作上试这个流程。</li>
+</ul>
+<h2 id="automation-as-goal-and-process">Automation as goal and process<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#automation-as-goal-and-process" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Lauren Tan 教非工程师自动化的方法：自动化 = goal + process，再加一台替你重复执行的机器（现在是 bot）；先定目标、讲清过程、让 bot 复述确认、给它反馈数据，最后用 <a href="../topics/Working-with-AI#routine" class="internal alias" data-slug="topics/Working-with-AI">Routine</a> 触发 <a href="../sources/Lauren-Tan---Automate-anything-with-Grok-Bot" class="internal alias" data-slug="sources/Lauren-Tan---Automate-anything-with-Grok-Bot">Lauren Tan - Automate anything with Grok Bot</a>。</p>
+<ul>
+<li>先目标后过程：别把过程（填表、发邮件）当目标，问它最后为业务做什么；用语音长篇倒出步骤、注意点、工具和怎么检查做对了，让 bot 先用简单话复述、先别执行。</li>
+<li>教它你不假思索做的决定（信哪个来源、什么算完成、没完成怎么记录），用真实且出过错的例子；给它能读评价、记录和日志的工具，用一致的唯一 ID 对数据；最后才自动触发。来源是作者本人的做法（预约生意、修车店、攒钱买房），没有数据或 eval。</li>
+<li>解读（我的对照，非原文）：和 pstack 指南「一个目标加一个检查方法」同一形状 <a href="../sources/pstack-docs---Guide-overview" class="internal alias" data-slug="sources/pstack-docs---Guide-overview">pstack docs - Guide overview</a>，「怎么检查做对了」对应 <a href="../topics/Verification-and-rigor#runtime-and-formal-verification" class="internal alias" data-slug="topics/Verification-and-rigor">Runtime and formal verification</a> 的用证据而不是自述；她 9 月演讲同样先搭厨房、之后才做外循环 <a href="../sources/Lauren-Tan---How-I-shipped-2000-PRs-last-month" class="internal alias" data-slug="sources/Lauren-Tan---How-I-shipped-2000-PRs-last-month">Lauren Tan - How I shipped 2000 PRs last month</a>。</li>
+</ul>
+<h2 id="routine">Routine<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#routine" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Grok Bot 里让 bot 不等你开口就干活的设置：由触发（邮件、Slack 或 Teams 消息、Sentry 告警）或固定时间表启动，对 bot 说一声就会设置，没有 routine 它只在你要求时做事 <a href="../sources/Lauren-Tan---Automate-anything-with-Grok-Bot" class="internal alias" data-slug="sources/Lauren-Tan---Automate-anything-with-Grok-Bot">Lauren Tan - Automate anything with Grok Bot</a>。</p>
+<ul>
+<li>工程团队用法：routines 订阅 Slack thread、Sentry alert 并自动启动工作，配合 cloud agents 和 connector 构成外循环，演示是自动复现 bug report 并开 PR（见 <a href="../concepts/Agent-loop" class="internal alias" data-slug="concepts/Agent-loop">Agent loop</a>）<a href="../sources/Lauren-Tan---How-I-shipped-2000-PRs-last-month" class="internal alias" data-slug="sources/Lauren-Tan---How-I-shipped-2000-PRs-last-month">Lauren Tan - How I shipped 2000 PRs last month</a>；每次发版能启动 project 像用户一样 fuzz 整个构建，再为每个 bug 开修复 PR <a href="../sources/AI-Engineer---Lauren-Tan---All-code-is-slop" class="internal alias" data-slug="sources/AI-Engineer---Lauren-Tan---All-code-is-slop">AI Engineer - Lauren Tan - All code is slop</a>。</li>
+<li>顺序一致：「让它自动做」是最后一步，工程演讲里也是先打好地基才搭外循环。</li>
+</ul>
+<h2 id="dr-eggbot">Dr Eggbot<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#dr-eggbot" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Lauren Tan 做的 Grok Bot 模板，一个「设计 bot 的 bot」：她说把自动化工作的全部所知教给了它，安装后请它帮忙，它会造高质量的 bot <a href="../sources/Lauren-Tan---Automate-anything-with-Grok-Bot" class="internal alias" data-slug="sources/Lauren-Tan---Automate-anything-with-Grok-Bot">Lauren Tan - Automate anything with Grok Bot</a>。2026-11-18 她在文章下发布 v2，带有帮助自动化工作和生活的新 skill，要重新安装，并让旧 eggbot 把想保留的东西转进新 bot。</p>
+<ul>
+<li>v1 模板页：先问偏好再用 <code>CreateAgent</code> 建 bot；编码 bot 要达到 poteto-mode 标准（one job, unslopped, verified），非编码 bot 同样紧：one job, one voice, explicit anti-jobs, no leftover tools <a href="../sources/Lauren-Tan---Dr-Eggbot-template-listings" class="internal alias" data-slug="sources/Lauren-Tan---Dr-Eggbot-template-listings">Lauren Tan - Dr Eggbot template listings</a> <a href="../sources/pstack-docs---poteto-mode" class="internal alias" data-slug="sources/pstack-docs---poteto-mode">pstack docs - poteto-mode</a>。v2：你带来一件想卸掉的事，它采访目标和过程再造一个自己跑的 bot，正是 <a href="../topics/Working-with-AI#automation-as-goal-and-process" class="internal alias" data-slug="topics/Working-with-AI">Automation as goal and process</a> 的流程。两页都标明是第三方用户创建、非 SpaceXSI 出品。</li>
+<li>缺口：模板自己的指令没有公开，v2 是否沿用 v1 的设计标准无法确认。</li>
+</ul>
+<h2 id="felix-rieseberg">Felix Rieseberg<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#felix-rieseberg" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Anthropic 的工程经理（学过德国文学），领导过 Claude.ai、Cowork 和 Claude Code Desktop 的工程，是 Electron 共同维护者，此前在 Notion、Stripe、Slack 和 Microsoft 工作过；两篇一手文章在 felixrieseberg.com：2026 年 10 月的野心教程和 12 月讲写作的文章 <a href="../sources/Felix-Rieseberg---How-to-be-more-ambitious" class="internal alias" data-slug="sources/Felix-Rieseberg---How-to-be-more-ambitious">Felix Rieseberg - How to be more ambitious</a> <a href="../sources/Felix-Rieseberg---The-slop-machine-is-a-great-editor" class="internal alias" data-slug="sources/Felix-Rieseberg---The-slop-machine-is-a-great-editor">Felix Rieseberg - The slop machine is a great editor</a>。</p>
+<ul>
+<li>野心教程列出四种类型并跳过 Speed（见 <a href="../topics/Working-with-AI#four-types-of-ambition" class="internal alias" data-slug="topics/Working-with-AI">Four types of ambition</a>），描述了他搭建的持久的保持不崩溃的循环，那是接好崩溃报告、git 映射和复现用的电脑之后才做到的。写作文章给出思考伙伴、大纲、人写的脏草稿加新会话编辑的流程，并把差距解释为度量问题（见 <a href="../topics/Working-with-AI#model-as-editor" class="internal alias" data-slug="topics/Working-with-AI">Model as editor</a>、<a href="../concepts/Eval" class="internal" data-slug="concepts/Eval">Eval</a>）。同一家实验室的 Addy Osmani 称他为同事并引用前一篇 <a href="../sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck" class="internal alias" data-slug="sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck">Addy Osmani - Your ambition is your agent’s bottleneck</a>。</li>
+</ul>
+<h2 id="addy-osmani">Addy Osmani<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#addy-osmani" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>写 AI 辅助软件开发的工程师和作者（X 简介写着「Claude Code @anthropicai」）。两篇一手文章：一篇区分 harness engineering（agent 运行的环境）和 loop engineering（harness 加定时器，会生成助手并给自己喂工作），对无人值守的循环和 token 成本持怀疑态度 <a href="../sources/Addy-Osmani---Loop-Engineering" class="internal alias" data-slug="sources/Addy-Osmani---Loop-Engineering">Addy Osmani - Loop Engineering</a>；一篇是 <a href="../topics/Working-with-AI#ambition-ladder" class="internal alias" data-slug="topics/Working-with-AI">Ambition ladder</a>，提出倍数阶梯和「除以 30」，并说大多数团队处于 2x 却以为在 10x，从「在 AI 实验室工作的人的视角」写成，引用 <a href="../topics/Working-with-AI#felix-rieseberg" class="internal alias" data-slug="topics/Working-with-AI">Felix Rieseberg</a> 作为框架来源 <a href="../sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck" class="internal alias" data-slug="sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck">Addy Osmani - Your ambition is your agent’s bottleneck</a>（另见 <a href="../concepts/Agent-loop" class="internal alias" data-slug="concepts/Agent-loop">Agent loop</a>）。</p>
+<h2 id="related">Related<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#related" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../topics/Engineering-workflow#lauren-tan" class="internal alias" data-slug="topics/Engineering-workflow">Lauren Tan</a>、<a href="../concepts/AI-native-SDLC" class="internal alias" data-slug="concepts/AI-native-SDLC">AI-native SDLC</a>、<a href="../concepts/Skill" class="internal" data-slug="concepts/Skill">Skill</a>、<a href="../entities/Claude-Code" class="internal alias" data-slug="entities/Claude-Code">Claude Code</a>、<a href="../topics/Agent-harness#claude-desktop-app" class="internal alias" data-slug="topics/Agent-harness">Claude desktop app</a></li>
+</ul></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>关系图谱</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-98" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#four-types-of-ambition" data-for="four-types-of-ambition">Four types of ambition</a></li><li class="depth-0"><a href="#ambition-ladder" data-for="ambition-ladder">Ambition ladder</a></li><li class="depth-0"><a href="#model-as-editor" data-for="model-as-editor">Model as editor</a></li><li class="depth-0"><a href="#automation-as-goal-and-process" data-for="automation-as-goal-and-process">Automation as goal and process</a></li><li class="depth-0"><a href="#routine" data-for="routine">Routine</a></li><li class="depth-0"><a href="#dr-eggbot" data-for="dr-eggbot">Dr Eggbot</a></li><li class="depth-0"><a href="#felix-rieseberg" data-for="felix-rieseberg">Felix Rieseberg</a></li><li class="depth-0"><a href="#addy-osmani" data-for="addy-osmani">Addy Osmani</a></li><li class="depth-0"><a href="#related" data-for="related">Related</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>反向链接</h3><ul id="list-2" class="overflow"><li><a href="../concepts/AI-native-SDLC" class="internal">AI-native SDLC</a></li><li><a href="../concepts/Agent-loop" class="internal">Agent loop</a></li><li><a href="../concepts/Eval" class="internal">Eval</a></li><li><a href="../concepts/Parallel-agent-sessions" class="internal">Parallel agent sessions</a></li><li><a href="../concepts/Subagent" class="internal">Subagent</a></li><li><a href="../entities/pstack" class="internal">pstack</a></li><li><a href="../" class="internal">首页</a></li><li><a href="../sources/AI-Engineer---Lauren-Tan---All-code-is-slop" class="internal">AI Engineer - Lauren Tan - All code is slop</a></li><li><a href="../sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck" class="internal">Addy Osmani - Your ambition is your agent's bottleneck</a></li><li><a href="../sources/Felix-Rieseberg---How-to-be-more-ambitious" class="internal">Felix Rieseberg - How to be more ambitious</a></li><li><a href="../sources/Felix-Rieseberg---The-slop-machine-is-a-great-editor" class="internal">Felix Rieseberg - The slop machine is a great editor</a></li><li><a href="../sources/Lauren-Tan---Automate-anything-with-Grok-Bot" class="internal">Lauren Tan - Automate anything with Grok Bot</a></li><li><a href="../sources/Lauren-Tan---Dr-Eggbot-template-listings" class="internal">Lauren Tan - Dr Eggbot template listings</a></li><li><a href="../synthesis/Synthesis" class="internal">Synthesis</a></li><li><a href="../topics/Agent-harness" class="internal">Agent harness</a></li><li><a href="../topics/Engineering-workflow" class="internal">Engineering workflow</a></li><li><a href="../topics/Working-with-AI" class="internal">Working with AI</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul><li><a href="https://kelvin.ink">Blog（本周在学什么）</a></li><li><a href="https://github.com/kelvinlee97">GitHub</a></li></ul></footer></div></div></body><script type="application/javascript">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module">function f(i,e){if(!i)return;function r(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function t(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}i?.addEventListener("click",r),window.addCleanup(()=>i?.removeEventListener("click",r)),document.addEventListener("keydown",t),window.addCleanup(()=>document.removeEventListener("keydown",t))}function y(i){for(;i.firstChild;)i.removeChild(i.firstChild)}var h=class{constructor(e,r){this.container=e;this.content=r;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),r=this.onMouseMove.bind(this),t=this.onMouseUp.bind(this),o=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",r),document.addEventListener("mouseup",t),window.addEventListener("resize",o),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",r),()=>document.removeEventListener("mouseup",t),()=>window.removeEventListener("resize",o))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let r=this.createButton("+",()=>this.zoom(.1)),t=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(t),e.appendChild(o),e.appendChild(r),this.container.appendChild(e)}createButton(e,r){let t=document.createElement("button");return t.textContent=e,t.className="mermaid-control-button",t.addEventListener("click",r),window.addCleanup(()=>t.removeEventListener("click",r)),t}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}zoom(e){let r=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),t=this.content.getBoundingClientRect(),o=t.width/2,n=t.height/2,c=r-this.scale;this.currentPan.x-=o*c,this.currentPan.y-=n*c,this.scale=r,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){this.scale=1;let e=this.content.querySelector("svg");this.currentPan={x:e.getBoundingClientRect().width/2,y:e.getBoundingClientRect().height/2},this.updateTransform()}},C=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],E;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;E||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let r=E.default,t=new WeakMap;for(let n of e)t.set(n,n.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let a=t.get(s);a&&(s.innerHTML=a)}let n=C.reduce((s,a)=>(s[a]=window.getComputedStyle(document.documentElement).getPropertyValue(a),s),{}),c=document.documentElement.getAttribute("saved-theme")==="dark";r.initialize({startOnLoad:!1,securityLevel:"loose",theme:c?"dark":"base",themeVariables:{fontFamily:n["--codeFont"],primaryColor:n["--light"],primaryTextColor:n["--darkgray"],primaryBorderColor:n["--tertiary"],lineColor:n["--darkgray"],secondaryColor:n["--secondary"],tertiaryColor:n["--tertiary"],clusterBkg:n["--light"],edgeLabelBackground:n["--highlight"]}}),await r.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let n=0;n<e.length;n++){let v=function(){let g=l.querySelector("#mermaid-space"),m=l.querySelector(".mermaid-content");if(!m)return;y(m);let w=c.querySelector("svg").cloneNode(!0);m.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new h(g,m)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},c=e[n],s=c.parentElement,a=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(a),L=a.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),f(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="../postscript.js" type="module"></script></html>

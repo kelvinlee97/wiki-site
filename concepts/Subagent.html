@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>Subagent · Kelvin's LLM Wiki</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto Sans SC:wght@400;700&amp;family=Noto Sans SC:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Kelvin's LLM Wiki"/><meta property="og:title" content="Subagent · Kelvin's LLM Wiki"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Subagent · Kelvin's LLM Wiki"/><meta name="twitter:description" content="一个编码 agent 会话为支线任务启动的工作 agent。它在自己的 Context window 里运行，只把一份摘要返回给生成它的那段对话，所以搜索结果、日志和文件内容都不会进入主对话 五种方式。和并行会话不同，它是一个会话内部限定范围的助手，而不是一个做自己任务的完整 agent 各阶段的 play。见 Parallel agent sessions。 How it works flowchart LR M[主会话] -- &quot;任务 prompt&quot; --> S1[subagent：自己的 context] M -- &quot;任务 prompt&quot; -..."/><meta property="og:description" content="一个编码 agent 会话为支线任务启动的工作 agent。它在自己的 Context window 里运行，只把一份摘要返回给生成它的那段对话，所以搜索结果、日志和文件内容都不会进入主对话 五种方式。和并行会话不同，它是一个会话内部限定范围的助手，而不是一个做自己任务的完整 agent 各阶段的 play。见 Parallel agent sessions。 How it works flowchart LR M[主会话] -- &quot;任务 prompt&quot; --> S1[subagent：自己的 context] M -- &quot;任务 prompt&quot; -..."/><meta property="og:image:alt" content="一个编码 agent 会话为支线任务启动的工作 agent。它在自己的 Context window 里运行，只把一份摘要返回给生成它的那段对话，所以搜索结果、日志和文件内容都不会进入主对话 五种方式。和并行会话不同，它是一个会话内部限定范围的助手，而不是一个做自己任务的完整 agent 各阶段的 play。见 Parallel agent sessions。 How it works flowchart LR M[主会话] -- &quot;任务 prompt&quot; --> S1[subagent：自己的 context] M -- &quot;任务 prompt&quot; -..."/><meta property="og:image" content="https://wiki.kelvin.ink/static/og-image.png"/><meta property="og:image:url" content="https://wiki.kelvin.ink/static/og-image.png"/><meta name="twitter:image" content="https://wiki.kelvin.ink/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="wiki.kelvin.ink"/><meta property="og:url" content="https://wiki.kelvin.ink/concepts/Subagent"/><meta property="twitter:url" content="https://wiki.kelvin.ink/concepts/Subagent"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="一个编码 agent 会话为支线任务启动的工作 agent。它在自己的 Context window 里运行，只把一份摘要返回给生成它的那段对话，所以搜索结果、日志和文件内容都不会进入主对话 五种方式。和并行会话不同，它是一个会话内部限定范围的助手，而不是一个做自己任务的完整 agent 各阶段的 play。见 Parallel agent sessions。 How it works flowchart LR M[主会话] -- &quot;任务 prompt&quot; --> S1[subagent：自己的 context] M -- &quot;任务 prompt&quot; -..."/><meta name="generator" content="Quartz"/><link href="../index.css" rel="stylesheet" type="text/css" spa-preserve/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  padding: 2rem;
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL2hvbWUvcnVubmVyL3dvcmsvbGxtLXdpa2kvbGxtLXdpa2kvLnF1YXJ0ei9xdWFydHovY29tcG9uZW50cy9zdHlsZXMiLCJzb3VyY2VzIjpbIm1lcm1haWQuaW5saW5lLnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFO0VBQ0E7O0FBR0Y7RUFDRTtFQUNBOztBQUdGO0VBQ0U7OztBQUtGO0VBQ0U7RUFDQTs7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7O0FBSUY7RUFDRTtFQUNBO0VBQ0EiLCJzb3VyY2VzQ29udGVudCI6WyIuZXhwYW5kLWJ1dHRvbiB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgZGlzcGxheTogZmxleDtcbiAgZmxvYXQ6IHJpZ2h0O1xuICBwYWRkaW5nOiAwLjRyZW07XG4gIG1hcmdpbjogMC4zcmVtO1xuICByaWdodDogMDsgLy8gTk9URTogcmlnaHQgd2lsbCBiZSBzZXQgaW4gbWVybWFpZC5pbmxpbmUudHNcbiAgY29sb3I6IHZhcigtLWdyYXkpO1xuICBib3JkZXItY29sb3I6IHZhcigtLWRhcmspO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gIGJvcmRlcjogMXB4IHNvbGlkO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIG9wYWNpdHk6IDA7XG4gIHRyYW5zaXRpb246IDAuMnM7XG5cbiAgJiA+IHN2ZyB7XG4gICAgZmlsbDogdmFyKC0tbGlnaHQpO1xuICAgIGZpbHRlcjogY29udHJhc3QoMC4zKTtcbiAgfVxuXG4gICY6aG92ZXIge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBib3JkZXItY29sb3I6IHZhcigtLXNlY29uZGFyeSk7XG4gIH1cblxuICAmOmZvY3VzIHtcbiAgICBvdXRsaW5lOiAwO1xuICB9XG59XG5cbnByZSB7XG4gICY6aG92ZXIgPiAuZXhwYW5kLWJ1dHRvbiB7XG4gICAgb3BhY2l0eTogMTtcbiAgICB0cmFuc2l0aW9uOiAwLjJzO1xuICB9XG59XG5cbiNtZXJtYWlkLWNvbnRhaW5lciB7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgY29udGFpbjogbGF5b3V0O1xuICB6LWluZGV4OiA5OTk7XG4gIGxlZnQ6IDA7XG4gIHRvcDogMDtcbiAgd2lkdGg6IDEwMHZ3O1xuICBoZWlnaHQ6IDEwMHZoO1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBkaXNwbGF5OiBub25lO1xuICBiYWNrZHJvcC1maWx0ZXI6IGJsdXIoNHB4KTtcbiAgYmFja2dyb3VuZDogcmdiYSgwLCAwLCAwLCAwLjUpO1xuXG4gICYuYWN0aXZlIHtcbiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7XG4gIH1cblxuICAmID4gI21lcm1haWQtc3BhY2Uge1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tbGlnaHQpO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgdG9wOiA1MCU7XG4gICAgbGVmdDogNTAlO1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlKC01MCUsIC01MCUpO1xuICAgIGhlaWdodDogODB2aDtcbiAgICB3aWR0aDogODB2dztcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRlbnQge1xuICAgICAgcGFkZGluZzogMnJlbTtcbiAgICAgIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgICAgIHRyYW5zZm9ybS1vcmlnaW46IDAgMDtcbiAgICAgIHRyYW5zaXRpb246IHRyYW5zZm9ybSAwLjFzIGVhc2U7XG4gICAgICBvdmVyZmxvdzogdmlzaWJsZTtcbiAgICAgIG1pbi1oZWlnaHQ6IDIwMHB4O1xuICAgICAgbWluLXdpZHRoOiAyMDBweDtcblxuICAgICAgcHJlIHtcbiAgICAgICAgbWFyZ2luOiAwO1xuICAgICAgICBib3JkZXI6IG5vbmU7XG4gICAgICB9XG5cbiAgICAgIHN2ZyB7XG4gICAgICAgIG1heC13aWR0aDogbm9uZTtcbiAgICAgICAgaGVpZ2h0OiBhdXRvO1xuICAgICAgfVxuICAgIH1cblxuICAgICYgPiAubWVybWFpZC1jb250cm9scyB7XG4gICAgICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gICAgICBib3R0b206IDIwcHg7XG4gICAgICByaWdodDogMjBweDtcbiAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICBnYXA6IDhweDtcbiAgICAgIHBhZGRpbmc6IDhweDtcbiAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICBib3JkZXItcmFkaXVzOiA2cHg7XG4gICAgICBib3gtc2hhZG93OiAwIDJweCA0cHggcmdiYSgwLCAwLCAwLCAwLjEpO1xuICAgICAgei1pbmRleDogMjtcblxuICAgICAgLm1lcm1haWQtY29udHJvbC1idXR0b24ge1xuICAgICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgICAgICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgICAgICAgd2lkdGg6IDMycHg7XG4gICAgICAgIGhlaWdodDogMzJweDtcbiAgICAgICAgcGFkZGluZzogMDtcbiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHQpO1xuICAgICAgICBjb2xvcjogdmFyKC0tZGFyayk7XG4gICAgICAgIGJvcmRlci1yYWRpdXM6IDRweDtcbiAgICAgICAgY3Vyc29yOiBwb2ludGVyO1xuICAgICAgICBmb250LXNpemU6IDE2cHg7XG4gICAgICAgIGZvbnQtZmFtaWx5OiB2YXIoLS1ib2R5Rm9udCk7XG4gICAgICAgIHRyYW5zaXRpb246IGFsbCAwLjJzIGVhc2U7XG5cbiAgICAgICAgJjpob3ZlciB7XG4gICAgICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgICAgfVxuXG4gICAgICAgICY6YWN0aXZlIHtcbiAgICAgICAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMXB4KTtcbiAgICAgICAgfVxuXG4gICAgICAgIC8vIFN0eWxlIHRoZSByZXNldCBidXR0b24gZGlmZmVyZW50bHlcbiAgICAgICAgJjpudGgtY2hpbGQoMikge1xuICAgICAgICAgIHdpZHRoOiBhdXRvO1xuICAgICAgICAgIHBhZGRpbmc6IDAgMTJweDtcbiAgICAgICAgICBmb250LXNpemU6IDE0cHg7XG4gICAgICAgIH1cbiAgICAgIH1cbiAgICB9XG4gIH1cbn1cbiJdfQ== */</style><script src="../prescript.js" type="application/javascript" spa-preserve></script><script type="application/javascript" spa-preserve>const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://wiki.kelvin.ink/index.xml"/></head><body data-slug="concepts/Subagent"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="..">Kelvin's LLM Wiki</a></h2><div class="spacer mobile-only"></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 1rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-22"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-22" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../concepts/">concepts</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>Subagent</a></div></nav><h1 class="article-title">Subagent</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-05T00:00:00.000Z">2026年12月05日</time><span>10分钟阅读</span></p></div></div><article class="popover-hint"><p>一个编码 agent 会话为支线任务启动的工作 agent。它在自己的 <a href="../concepts/Context-window" class="internal alias" data-slug="concepts/Context-window">Context window</a> 里运行，只把一份摘要返回给生成它的那段对话，所以搜索结果、日志和文件内容都不会进入主对话 <a href="../sources/Claude-Code-docs---Run-agents-in-parallel#五种方式" class="internal alias" data-slug="sources/Claude-Code-docs---Run-agents-in-parallel">五种方式</a>。和并行会话不同，它是一个会话内部限定范围的助手，而不是一个做自己任务的完整 agent <a href="../sources/Anthropic---AI-native-SDLC-playbook#各阶段的-play" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">各阶段的 play</a>。见 <a href="../concepts/Parallel-agent-sessions" class="internal alias" data-slug="concepts/Parallel-agent-sessions">Parallel agent sessions</a>。</p>
+<h2 id="how-it-works">How it works<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-it-works" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart LR\n  M[主会话] -- \&quot;任务 prompt\&quot; --> S1[subagent：自己的 context]\n  M -- \&quot;任务 prompt\&quot; --> S2[subagent：自己的 context]\n  S1 -- \&quot;摘要\&quot; --> M\n  S2 -- \&quot;摘要\&quot; --> M&quot;">flowchart LR
+  M[主会话] -- &quot;任务 prompt&quot; --> S1[subagent：自己的 context]
+  M -- &quot;任务 prompt&quot; --> S2[subagent：自己的 context]
+  S1 -- &quot;摘要&quot; --> M
+  S2 -- &quot;摘要&quot; --> M
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<p>示意图出自 <a href="../sources/Claude-Code-docs---Run-agents-in-parallel#怎么选" class="internal alias" data-slug="sources/Claude-Code-docs---Run-agents-in-parallel">怎么选</a>：subagent 只向生成它的那段对话汇报。</p>
+<ul>
+<li><strong>定义</strong>：自定义 subagent 放在 <code>.claude/agents/</code> 里，有自己的工具限制 <a href="../sources/Anthropic---AI-native-SDLC-playbook#各阶段的-play" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">各阶段的 play</a>，<a href="../topics/Agent-harness#plugin" class="internal alias" data-slug="topics/Agent-harness">Plugin</a> 可以把它们作为 agent 定义一起发布 <a href="../sources/Claude-Code-docs---Plugins-overview#plugin-是什么" class="internal alias" data-slug="sources/Claude-Code-docs---Plugins-overview">plugin 是什么</a>。自定义 subagent 也可以作为会话的主 agent 运行（<code>@name</code>、<code>--agent</code>） <a href="../sources/Claude-Code-docs---Agent-view#派发" class="internal alias" data-slug="sources/Claude-Code-docs---Agent-view">派发</a>。</li>
+<li><strong>它看到什么</strong>：普通的 subagent 从零开始。fork 出来的 subagent（<code>/subtask</code>）继承完整的对话 <a href="../sources/Claude-Code-docs---Run-agents-in-parallel#辅助工具和看起来像的东西" class="internal alias" data-slug="sources/Claude-Code-docs---Run-agents-in-parallel">辅助工具和看起来像的东西</a>。带 <code>context: fork</code> 的 skill 作为一个 subagent 的 prompt 运行，没有对话历史 <a href="../sources/Claude-Code-docs---Skills#动态-context-与-subagent" class="internal alias" data-slug="sources/Claude-Code-docs---Skills">动态 context 与 subagent</a>。subagent 不加载父会话的 <a href="../topics/Agent-harness#auto-memory" class="internal alias" data-slug="topics/Agent-harness">Auto memory</a>，fork 除外 <a href="../sources/Claude-Code-docs---CLAUDE.md-and-auto-memory#auto-memory" class="internal alias" data-slug="sources/Claude-Code-docs---CLAUDE.md-and-auto-memory">Auto memory</a>。</li>
+<li><strong>它在哪里编辑</strong>：它继承会话的工作目录，所以它的改动会落在父会话的 worktree 里，除非它设置了 <code>isolation: worktree</code> <a href="../sources/Claude-Code-docs---Agent-view#文件隔离与-git" class="internal alias" data-slug="sources/Claude-Code-docs---Agent-view">文件隔离与 git</a> <a href="../sources/Addy-Osmani---Loop-Engineering#五个基本组件和一个状态文件" class="internal alias" data-slug="sources/Addy-Osmani---Loop-Engineering">五个基本组件和一个状态文件</a>。</li>
+<li><strong>扩大规模</strong>：<code>/batch</code> 把一个大改动拆给 5 到 30 个各自隔离在 worktree 里的 subagent，而 dynamic workflow 是一个运行很多 subagent 并交叉核对结果的脚本 <a href="../sources/Claude-Code-docs---Run-agents-in-parallel#辅助工具和看起来像的东西" class="internal alias" data-slug="sources/Claude-Code-docs---Run-agents-in-parallel">辅助工具和看起来像的东西</a> <a href="../sources/Claude-Code-docs---Run-agents-in-parallel#五种方式" class="internal alias" data-slug="sources/Claude-Code-docs---Run-agents-in-parallel">五种方式</a>。</li>
+</ul>
+<h2 id="evidence">Evidence<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#evidence" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>
+<p>有两种反复出现的用途：为会淹没对话的支线任务做 context 隔离 <a href="../sources/Claude-Code-docs---Run-agents-in-parallel#五种方式" class="internal alias" data-slug="sources/Claude-Code-docs---Run-agents-in-parallel">五种方式</a>，以及 simplifier、verifier、researcher 这样的重复性角色 <a href="../sources/Anthropic---AI-native-SDLC-playbook#各阶段的-play" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">各阶段的 play</a>。</p>
+</li>
+<li>
+<p>在 <a href="../concepts/Agent-loop" class="internal alias" data-slug="concepts/Agent-loop">Agent loop</a> 里，subagent 是检查者：一个指令不同、有时模型也不同的第二个 agent，验证制作者起草的东西，这是「人能够走开的唯一理由」 <a href="../sources/Addy-Osmani---Loop-Engineering#五个基本组件和一个状态文件" class="internal alias" data-slug="sources/Addy-Osmani---Loop-Engineering">五个基本组件和一个状态文件</a>。verifier 说「完成」仍然只是一个论断，不是证明 <a href="../sources/Addy-Osmani---Loop-Engineering#loop-不做的事" class="internal alias" data-slug="sources/Addy-Osmani---Loop-Engineering">loop 不做的事</a>。</p>
+</li>
+<li>
+<p>每个 subagent 都做自己的模型和工具工作，所以 token 成本随着每一个 subagent 增长 <a href="../sources/Addy-Osmani---Loop-Engineering#转变" class="internal alias" data-slug="sources/Addy-Osmani---Loop-Engineering">转变</a> <a href="../sources/Claude-Code-docs---Run-agents-in-parallel#辅助工具和看起来像的东西" class="internal alias" data-slug="sources/Claude-Code-docs---Run-agents-in-parallel">辅助工具和看起来像的东西</a>。</p>
+</li>
+<li>
+<p>工具把 subagent 的轮次当作次要的：Token Weather 在测量 context 时跳过它们 <a href="../sources/Claude-Code-playground---Token-Weather-mod#mod-是怎么搭起来的" class="internal alias" data-slug="sources/Claude-Code-playground---Token-Weather-mod">mod 是怎么搭起来的</a>，agent view 不把它们列为单独的行 <a href="../sources/Claude-Code-docs---Agent-view#文件隔离与-git" class="internal alias" data-slug="sources/Claude-Code-docs---Agent-view">文件隔离与 git</a>，Blast Radius 把 subagent 的有风险调用排在已经挂起的那个后面 <a href="../sources/Claude-Code-playground---Blast-Radius-mod#局限" class="internal alias" data-slug="sources/Claude-Code-playground---Blast-Radius-mod">局限</a>。</p>
+</li>
+<li>
+<p>正在运行的工作可以通过 <code>/tasks</code> 和对有名字的后台 subagent 的 @ 提及自动补全看到；<code>/agents</code> 指向 subagent 文件所在的位置 <a href="../sources/Claude-Code-docs---Run-agents-in-parallel#查看正在运行的工作" class="internal alias" data-slug="sources/Claude-Code-docs---Run-agents-in-parallel">查看正在运行的工作</a>。</p>
+</li>
+<li>
+<p>分开的 subagent 能让两个判断保持独立：一个 review skill 把它的 Standards 和 Spec 两个维度放在不同的 subagent 里运行，这样谁都看不到对方的推理，并分开报告，不混在一起 <a href="../sources/Matt-Pocock-skills-docs---code-review#两个维度从不混在一起" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---code-review">两个维度，从不混在一起</a>。</p>
+</li>
+<li>
+<p>一个能找到生成自己的那个 skill 的 subagent，可以再次 fan out：没有被禁止委派的 review subagent 一再重新调用 review skill，直到有一次运行超过了 50 个 agent；修复办法是在每份 subagent 简报里明确写一行「直接执行这次 review」 <a href="../sources/Matt-Pocock-skills-docs---code-review#已知-bug" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---code-review">已知 bug</a>。</p>
+</li>
+<li>
+<p>subagent 的发现是假设：一次不重新检查文件就合并这些发现的 review，可能会引用错位置或夸大影响 <a href="../sources/Matt-Pocock-skills-docs---code-review#review-的独立性" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---code-review">review 的独立性</a>。</p>
+</li>
+<li>
+<p>委派可能意外地递归：一个告诉调用方启动后台 agent、却不限定 agent 类型的 skill，会得到一个通用 agent，而它又会照着同一条指令做；一个研究任务在三次相互重叠的运行中花了约 450k token。相反的失败是一条全局的「不要再委派」规则，让 agent 悄无声息地拒绝 <a href="../sources/Matt-Pocock-skills-docs---research#已知问题" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---research">已知问题</a>。</p>
+</li>
+<li>
+<p>编排者可以为每张就绪的工单运行一个实现者 subagent，每个在自己的 worktree 里，传的是 context pointer（spec、工单、共享笔记）而不是摘要，这样 prompt 保持小巧；指令不会自己传下去，实现者最初运行时就没带上父会话的测试先行规则 <a href="../sources/Matt-Pocock-skills-docs---implement-spec#任务图和集成分支" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---implement-spec">任务图和集成分支</a> <a href="../sources/Matt-Pocock-skills-docs---implement-spec#实战报告" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---implement-spec">实战报告</a>。</p>
+</li>
+<li>
+<p>subagent 可以在对话进行中去取事实而不阻塞它：一个访谈 skill 派一个 subagent 去解决一个事实问题，继续问那些不依赖它的问题，只把依赖它的问题押后 <a href="../sources/Matt-Pocock-skills-docs---grilling#事实与决定" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---grilling">事实与决定</a>。</p>
+</li>
+<li>
+<p>一个入门教程把 sub-agent 描述为 Claude 派出去同时朝不同方向搜索的助手分身，由 Claude 汇总成一份简洁的清单；它称这个 workflow 事半功倍，但没有度量 <a href="../sources/PAPAYA-電腦教室---Claude-beginner-tutorial-for-office-workers#projectsartifacts-与-sub-agents" class="internal alias" data-slug="sources/PAPAYA-電腦教室---Claude-beginner-tutorial-for-office-workers">Projects、Artifacts 与 sub-agents</a>。</p>
+</li>
+<li>
+<p>Felix Rieseberg 用多 agent 设置（多个线程、编排器或 subagent）引入其他领域来实现 range。重点在于那些领域用的方法，而不是换一种腔调：不要让模型像做空者那样写作，而是让它做做空者研究一个仓位时会做的事 <a href="../sources/Felix-Rieseberg---How-to-be-more-ambitious#range" class="internal alias" data-slug="sources/Felix-Rieseberg---How-to-be-more-ambitious">Range</a> <a href="../topics/Working-with-AI#four-types-of-ambition" class="internal alias" data-slug="topics/Working-with-AI">Four types of ambition</a>。</p>
+</li>
+<li>
+<p>plugin 可以定义自己的 subagent 类型，在工作前先读路由 skill；pstack 提醒说，用通用 agent 代替会跳过这一步读取而发生漂移，所以它把 playbook 留在父对话里，由父对话掌管每一次生成 <a href="../sources/pstack-docs---Overview#subagent-和-principle" class="internal alias" data-slug="sources/pstack-docs---Overview">Subagent 和 principle</a>。</p>
+</li>
+<li>
+<p>守护 context window：把大量阅读交给 subagent，把发现留在主对话里 <a href="../sources/pstack-docs---Steer-with-principle-names#24-条-principle" class="internal alias" data-slug="sources/pstack-docs---Steer-with-principle-names">24 条 principle</a>。</p>
+</li>
+<li>
+<p>pstack 的入口 skill 默认每一轮修复、每次重试或每个下一项都用一个全新的 subagent，把原始简报、后来的指令以及之前的报告和分支交给它；只有在状态代价高时（比如一个 checkout 或一个正在运行的进程）才恢复同一个 subagent <a href="../sources/pstack-docs---poteto-mode#subagent" class="internal alias" data-slug="sources/pstack-docs---poteto-mode">Subagent</a>。</p>
+</li>
+<li>
+<p>结果归父会话负责：它 review subagent 的 diff，写自己的摘要，而第二意见就是在另一家厂商的模型上跑同一个 prompt <a href="../sources/pstack-docs---poteto-mode#subagent" class="internal alias" data-slug="sources/pstack-docs---poteto-mode">Subagent</a>。</p>
+</li>
+<li>
+<p>放在只能用斜杠调用的 skill 里的规则，只能通过 kickoff 传到 subagent，所以每份简报都以一行「先读一个 worker 文件」开头 <a href="../sources/pstack-docs---poteto-mode#不可商量的规则" class="internal alias" data-slug="sources/pstack-docs---poteto-mode">不可商量的规则</a>。</p>
+</li>
+<li>
+<p>pstack 更喜欢用一个确定性的工具，而不是把工作 fan out 给 subagent；真要 fan out 时，配方、验证契约和边界都放进一个受委派者能读、不能改的 skill 里 <a href="../sources/pstack-docs---build-the-lever#工具优于-fan-out" class="internal alias" data-slug="sources/pstack-docs---build-the-lever">工具优于 fan-out</a>。</p>
+</li>
+<li>
+<p>一个 skill 可以派一个运行在更便宜模型上的 subagent，让很大的工具结果留在 worker 的 context 里，只返回一份长度有限的摘要。Uber 报告说，这样改之后，一个 tracing skill 每次调用的成本下降了 46%；一个部署 skill 在第一周没有下降，所以他们在改动后会逐个度量每个 skill。他们还把 pull request 的轮询从主会话移到一个运行在更便宜模型上的后台 agent，起因是在花费最高的 20 个会话里，通知轮次约占花费的三分之一 <a href="../sources/Uber-Engineering---How-Uber-evals-1-million-agent-skill-invocations-a-month#成本code-mode-与-papercut" class="internal alias" data-slug="sources/Uber-Engineering---How-Uber-evals-1-million-agent-skill-invocations-a-month">成本、Code Mode 与 papercut</a>。</p>
+</li>
+</ul>
+<h2 id="related">Related<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#related" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../concepts/Parallel-agent-sessions" class="internal alias" data-slug="concepts/Parallel-agent-sessions">Parallel agent sessions</a></li>
+<li><a href="../concepts/Agent-loop" class="internal alias" data-slug="concepts/Agent-loop">Agent loop</a></li>
+<li><a href="../concepts/Context-window" class="internal alias" data-slug="concepts/Context-window">Context window</a></li>
+<li><a href="../Glossary#phase-boundary" class="internal alias" data-slug="Glossary">Phase boundary</a></li>
+<li><a href="../concepts/Skill" class="internal" data-slug="concepts/Skill">Skill</a></li>
+<li><a href="../topics/Agent-harness#auto-memory" class="internal alias" data-slug="topics/Agent-harness">Auto memory</a></li>
+<li><a href="../topics/Agent-harness#plugin" class="internal alias" data-slug="topics/Agent-harness">Plugin</a></li>
+<li><a href="../entities/Claude-Code" class="internal alias" data-slug="entities/Claude-Code">Claude Code</a></li>
+<li><a href="../entities/Matt-Pocock-skills" class="internal alias" data-slug="entities/Matt-Pocock-skills">Matt Pocock skills</a></li>
+<li><a href="../topics/Agent-harness#claude-desktop-app" class="internal alias" data-slug="topics/Agent-harness">Claude desktop app</a></li>
+<li><a href="../topics/Working-with-AI#four-types-of-ambition" class="internal alias" data-slug="topics/Working-with-AI">Four types of ambition</a></li>
+<li><a href="../entities/pstack" class="internal" data-slug="entities/pstack">pstack</a></li>
+<li><a href="../concepts/Git-worktree" class="internal alias" data-slug="concepts/Git-worktree">Git worktree</a></li>
+<li><a href="../Glossary#code-mode" class="internal alias" data-slug="Glossary">Code Mode</a></li>
+</ul></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>关系图谱</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-15" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#how-it-works" data-for="how-it-works">How it works</a></li><li class="depth-0"><a href="#evidence" data-for="evidence">Evidence</a></li><li class="depth-0"><a href="#related" data-for="related">Related</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>反向链接</h3><ul id="list-2" class="overflow"><li><a href="../concepts/Agent-loop" class="internal">Agent loop</a></li><li><a href="../concepts/Context-window" class="internal">Context window</a></li><li><a href="../concepts/Git-worktree" class="internal">Git worktree</a></li><li><a href="../concepts/Parallel-agent-sessions" class="internal">Parallel agent sessions</a></li><li><a href="../concepts/Skill" class="internal">Skill</a></li><li><a href="../entities/Claude-Code" class="internal">Claude Code</a></li><li><a href="../entities/Matt-Pocock-skills" class="internal">Matt Pocock skills</a></li><li><a href="../entities/pstack" class="internal">pstack</a></li><li><a href="../" class="internal">首页</a></li><li><a href="../sources/Felix-Rieseberg---How-to-be-more-ambitious" class="internal">Felix Rieseberg - How to be more ambitious</a></li><li><a href="../sources/Lauren-Tan---How-I-shipped-2000-PRs-last-month" class="internal">Lauren Tan - How I shipped 2000 PRs last month</a></li><li><a href="../sources/Matt-Pocock-skills-docs---code-review" class="internal">Matt Pocock skills docs - code-review</a></li><li><a href="../sources/Matt-Pocock-skills-docs---codebase-design" class="internal">Matt Pocock skills docs - codebase-design</a></li><li><a href="../sources/Matt-Pocock-skills-docs---grilling" class="internal">Matt Pocock skills docs - grilling</a></li><li><a href="../sources/Matt-Pocock-skills-docs---implement-spec" class="internal">Matt Pocock skills docs - implement-spec</a></li><li><a href="../sources/Matt-Pocock-skills-docs---improve-codebase-architecture" class="internal">Matt Pocock skills docs - improve-codebase-architecture</a></li><li><a href="../sources/Matt-Pocock-skills-docs---research" class="internal">Matt Pocock skills docs - research</a></li><li><a href="../sources/PAPAYA-電腦教室---Claude-beginner-tutorial-for-office-workers" class="internal">PAPAYA 電腦教室 - Claude beginner tutorial for office workers</a></li><li><a href="../sources/Uber-Engineering---How-Uber-evals-1-million-agent-skill-invocations-a-month" class="internal">Uber Engineering - How Uber evals 1 million agent skill invocations a month</a></li><li><a href="../sources/pstack-docs---Overview" class="internal">pstack docs - Overview</a></li><li><a href="../sources/pstack-docs---Steer-with-principle-names" class="internal">pstack docs - Steer with principle names</a></li><li><a href="../sources/pstack-docs---build-the-lever" class="internal">pstack docs - build-the-lever</a></li><li><a href="../sources/pstack-docs---poteto-mode" class="internal">pstack docs - poteto-mode</a></li><li><a href="../topics/Agent-harness" class="internal">Agent harness</a></li><li><a href="../topics/Working-with-AI" class="internal">Working with AI</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul><li><a href="https://kelvin.ink">Blog（本周在学什么）</a></li><li><a href="https://github.com/kelvinlee97">GitHub</a></li></ul></footer></div></div></body><script type="application/javascript">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module">function f(i,e){if(!i)return;function r(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function t(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}i?.addEventListener("click",r),window.addCleanup(()=>i?.removeEventListener("click",r)),document.addEventListener("keydown",t),window.addCleanup(()=>document.removeEventListener("keydown",t))}function y(i){for(;i.firstChild;)i.removeChild(i.firstChild)}var h=class{constructor(e,r){this.container=e;this.content=r;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),r=this.onMouseMove.bind(this),t=this.onMouseUp.bind(this),o=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",r),document.addEventListener("mouseup",t),window.addEventListener("resize",o),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",r),()=>document.removeEventListener("mouseup",t),()=>window.removeEventListener("resize",o))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let r=this.createButton("+",()=>this.zoom(.1)),t=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(t),e.appendChild(o),e.appendChild(r),this.container.appendChild(e)}createButton(e,r){let t=document.createElement("button");return t.textContent=e,t.className="mermaid-control-button",t.addEventListener("click",r),window.addCleanup(()=>t.removeEventListener("click",r)),t}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}zoom(e){let r=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),t=this.content.getBoundingClientRect(),o=t.width/2,n=t.height/2,c=r-this.scale;this.currentPan.x-=o*c,this.currentPan.y-=n*c,this.scale=r,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){this.scale=1;let e=this.content.querySelector("svg");this.currentPan={x:e.getBoundingClientRect().width/2,y:e.getBoundingClientRect().height/2},this.updateTransform()}},C=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],E;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;E||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let r=E.default,t=new WeakMap;for(let n of e)t.set(n,n.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let a=t.get(s);a&&(s.innerHTML=a)}let n=C.reduce((s,a)=>(s[a]=window.getComputedStyle(document.documentElement).getPropertyValue(a),s),{}),c=document.documentElement.getAttribute("saved-theme")==="dark";r.initialize({startOnLoad:!1,securityLevel:"loose",theme:c?"dark":"base",themeVariables:{fontFamily:n["--codeFont"],primaryColor:n["--light"],primaryTextColor:n["--darkgray"],primaryBorderColor:n["--tertiary"],lineColor:n["--darkgray"],secondaryColor:n["--secondary"],tertiaryColor:n["--tertiary"],clusterBkg:n["--light"],edgeLabelBackground:n["--highlight"]}}),await r.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let n=0;n<e.length;n++){let v=function(){let g=l.querySelector("#mermaid-space"),m=l.querySelector(".mermaid-content");if(!m)return;y(m);let w=c.querySelector("svg").cloneNode(!0);m.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new h(g,m)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},c=e[n],s=c.parentElement,a=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(a),L=a.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),f(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="../postscript.js" type="module"></script></html>

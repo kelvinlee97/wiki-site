@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>AI-native SDLC · Kelvin's LLM Wiki</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto Sans SC:wght@400;700&amp;family=Noto Sans SC:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Kelvin's LLM Wiki"/><meta property="og:title" content="AI-native SDLC · Kelvin's LLM Wiki"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="AI-native SDLC · Kelvin's LLM Wiki"/><meta name="twitter:description" content="围绕编码 agent 重建的软件开发生命周期：六个阶段（plan、design、build、test、deploy、maintain）变成一个循环，每个阶段都提交一个产物，供下一阶段读取并由它触发下一阶段，AI 嵌入每个阶段，人则集中在关卡上。也叫 agentic SDLC 或 AI SDLC。它的前提是：一旦构建变得便宜，围绕构建的那些按人的速度运转的旧控制手段就成了瓶颈 Key claims。 How it works 阶段传统做法AI-native 做法提交的产物Plan委员会和研讨会定需求发起人和 agent 一起头脑风暴intent.mdDesign分析师写需求，设计师解读一次 ag..."/><meta property="og:description" content="围绕编码 agent 重建的软件开发生命周期：六个阶段（plan、design、build、test、deploy、maintain）变成一个循环，每个阶段都提交一个产物，供下一阶段读取并由它触发下一阶段，AI 嵌入每个阶段，人则集中在关卡上。也叫 agentic SDLC 或 AI SDLC。它的前提是：一旦构建变得便宜，围绕构建的那些按人的速度运转的旧控制手段就成了瓶颈 Key claims。 How it works 阶段传统做法AI-native 做法提交的产物Plan委员会和研讨会定需求发起人和 agent 一起头脑风暴intent.mdDesign分析师写需求，设计师解读一次 ag..."/><meta property="og:image:alt" content="围绕编码 agent 重建的软件开发生命周期：六个阶段（plan、design、build、test、deploy、maintain）变成一个循环，每个阶段都提交一个产物，供下一阶段读取并由它触发下一阶段，AI 嵌入每个阶段，人则集中在关卡上。也叫 agentic SDLC 或 AI SDLC。它的前提是：一旦构建变得便宜，围绕构建的那些按人的速度运转的旧控制手段就成了瓶颈 Key claims。 How it works 阶段传统做法AI-native 做法提交的产物Plan委员会和研讨会定需求发起人和 agent 一起头脑风暴intent.mdDesign分析师写需求，设计师解读一次 ag..."/><meta property="og:image" content="https://wiki.kelvin.ink/static/og-image.png"/><meta property="og:image:url" content="https://wiki.kelvin.ink/static/og-image.png"/><meta name="twitter:image" content="https://wiki.kelvin.ink/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="wiki.kelvin.ink"/><meta property="og:url" content="https://wiki.kelvin.ink/concepts/AI-native-SDLC"/><meta property="twitter:url" content="https://wiki.kelvin.ink/concepts/AI-native-SDLC"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="围绕编码 agent 重建的软件开发生命周期：六个阶段（plan、design、build、test、deploy、maintain）变成一个循环，每个阶段都提交一个产物，供下一阶段读取并由它触发下一阶段，AI 嵌入每个阶段，人则集中在关卡上。也叫 agentic SDLC 或 AI SDLC。它的前提是：一旦构建变得便宜，围绕构建的那些按人的速度运转的旧控制手段就成了瓶颈 Key claims。 How it works 阶段传统做法AI-native 做法提交的产物Plan委员会和研讨会定需求发起人和 agent 一起头脑风暴intent.mdDesign分析师写需求，设计师解读一次 ag..."/><meta name="generator" content="Quartz"/><link href="../index.css" rel="stylesheet" type="text/css" spa-preserve/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  padding: 2rem;
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL2hvbWUvcnVubmVyL3dvcmsvbGxtLXdpa2kvbGxtLXdpa2kvLnF1YXJ0ei9xdWFydHovY29tcG9uZW50cy9zdHlsZXMiLCJzb3VyY2VzIjpbIm1lcm1haWQuaW5saW5lLnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFO0VBQ0E7O0FBR0Y7RUFDRTtFQUNBOztBQUdGO0VBQ0U7OztBQUtGO0VBQ0U7RUFDQTs7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7O0FBSUY7RUFDRTtFQUNBO0VBQ0EiLCJzb3VyY2VzQ29udGVudCI6WyIuZXhwYW5kLWJ1dHRvbiB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgZGlzcGxheTogZmxleDtcbiAgZmxvYXQ6IHJpZ2h0O1xuICBwYWRkaW5nOiAwLjRyZW07XG4gIG1hcmdpbjogMC4zcmVtO1xuICByaWdodDogMDsgLy8gTk9URTogcmlnaHQgd2lsbCBiZSBzZXQgaW4gbWVybWFpZC5pbmxpbmUudHNcbiAgY29sb3I6IHZhcigtLWdyYXkpO1xuICBib3JkZXItY29sb3I6IHZhcigtLWRhcmspO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gIGJvcmRlcjogMXB4IHNvbGlkO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIG9wYWNpdHk6IDA7XG4gIHRyYW5zaXRpb246IDAuMnM7XG5cbiAgJiA+IHN2ZyB7XG4gICAgZmlsbDogdmFyKC0tbGlnaHQpO1xuICAgIGZpbHRlcjogY29udHJhc3QoMC4zKTtcbiAgfVxuXG4gICY6aG92ZXIge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBib3JkZXItY29sb3I6IHZhcigtLXNlY29uZGFyeSk7XG4gIH1cblxuICAmOmZvY3VzIHtcbiAgICBvdXRsaW5lOiAwO1xuICB9XG59XG5cbnByZSB7XG4gICY6aG92ZXIgPiAuZXhwYW5kLWJ1dHRvbiB7XG4gICAgb3BhY2l0eTogMTtcbiAgICB0cmFuc2l0aW9uOiAwLjJzO1xuICB9XG59XG5cbiNtZXJtYWlkLWNvbnRhaW5lciB7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgY29udGFpbjogbGF5b3V0O1xuICB6LWluZGV4OiA5OTk7XG4gIGxlZnQ6IDA7XG4gIHRvcDogMDtcbiAgd2lkdGg6IDEwMHZ3O1xuICBoZWlnaHQ6IDEwMHZoO1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBkaXNwbGF5OiBub25lO1xuICBiYWNrZHJvcC1maWx0ZXI6IGJsdXIoNHB4KTtcbiAgYmFja2dyb3VuZDogcmdiYSgwLCAwLCAwLCAwLjUpO1xuXG4gICYuYWN0aXZlIHtcbiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7XG4gIH1cblxuICAmID4gI21lcm1haWQtc3BhY2Uge1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tbGlnaHQpO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgdG9wOiA1MCU7XG4gICAgbGVmdDogNTAlO1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlKC01MCUsIC01MCUpO1xuICAgIGhlaWdodDogODB2aDtcbiAgICB3aWR0aDogODB2dztcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRlbnQge1xuICAgICAgcGFkZGluZzogMnJlbTtcbiAgICAgIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgICAgIHRyYW5zZm9ybS1vcmlnaW46IDAgMDtcbiAgICAgIHRyYW5zaXRpb246IHRyYW5zZm9ybSAwLjFzIGVhc2U7XG4gICAgICBvdmVyZmxvdzogdmlzaWJsZTtcbiAgICAgIG1pbi1oZWlnaHQ6IDIwMHB4O1xuICAgICAgbWluLXdpZHRoOiAyMDBweDtcblxuICAgICAgcHJlIHtcbiAgICAgICAgbWFyZ2luOiAwO1xuICAgICAgICBib3JkZXI6IG5vbmU7XG4gICAgICB9XG5cbiAgICAgIHN2ZyB7XG4gICAgICAgIG1heC13aWR0aDogbm9uZTtcbiAgICAgICAgaGVpZ2h0OiBhdXRvO1xuICAgICAgfVxuICAgIH1cblxuICAgICYgPiAubWVybWFpZC1jb250cm9scyB7XG4gICAgICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gICAgICBib3R0b206IDIwcHg7XG4gICAgICByaWdodDogMjBweDtcbiAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICBnYXA6IDhweDtcbiAgICAgIHBhZGRpbmc6IDhweDtcbiAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICBib3JkZXItcmFkaXVzOiA2cHg7XG4gICAgICBib3gtc2hhZG93OiAwIDJweCA0cHggcmdiYSgwLCAwLCAwLCAwLjEpO1xuICAgICAgei1pbmRleDogMjtcblxuICAgICAgLm1lcm1haWQtY29udHJvbC1idXR0b24ge1xuICAgICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgICAgICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgICAgICAgd2lkdGg6IDMycHg7XG4gICAgICAgIGhlaWdodDogMzJweDtcbiAgICAgICAgcGFkZGluZzogMDtcbiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHQpO1xuICAgICAgICBjb2xvcjogdmFyKC0tZGFyayk7XG4gICAgICAgIGJvcmRlci1yYWRpdXM6IDRweDtcbiAgICAgICAgY3Vyc29yOiBwb2ludGVyO1xuICAgICAgICBmb250LXNpemU6IDE2cHg7XG4gICAgICAgIGZvbnQtZmFtaWx5OiB2YXIoLS1ib2R5Rm9udCk7XG4gICAgICAgIHRyYW5zaXRpb246IGFsbCAwLjJzIGVhc2U7XG5cbiAgICAgICAgJjpob3ZlciB7XG4gICAgICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgICAgfVxuXG4gICAgICAgICY6YWN0aXZlIHtcbiAgICAgICAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMXB4KTtcbiAgICAgICAgfVxuXG4gICAgICAgIC8vIFN0eWxlIHRoZSByZXNldCBidXR0b24gZGlmZmVyZW50bHlcbiAgICAgICAgJjpudGgtY2hpbGQoMikge1xuICAgICAgICAgIHdpZHRoOiBhdXRvO1xuICAgICAgICAgIHBhZGRpbmc6IDAgMTJweDtcbiAgICAgICAgICBmb250LXNpemU6IDE0cHg7XG4gICAgICAgIH1cbiAgICAgIH1cbiAgICB9XG4gIH1cbn1cbiJdfQ== */</style><script src="../prescript.js" type="application/javascript" spa-preserve></script><script type="application/javascript" spa-preserve>const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://wiki.kelvin.ink/index.xml"/></head><body data-slug="concepts/AI-native-SDLC"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="..">Kelvin's LLM Wiki</a></h2><div class="spacer mobile-only"></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 1rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-6"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-6" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../concepts/">concepts</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>AI native SDLC</a></div></nav><h1 class="article-title">AI-native SDLC</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-05T00:00:00.000Z">2026年12月05日</time><span>11分钟阅读</span></p></div></div><article class="popover-hint"><p>围绕编码 agent 重建的软件开发生命周期：六个阶段（plan、design、build、test、deploy、maintain）变成一个循环，每个阶段都提交一个产物，供下一阶段读取并由它触发下一阶段，AI 嵌入每个阶段，人则集中在关卡上。也叫 agentic SDLC 或 AI SDLC。它的前提是：一旦构建变得便宜，围绕构建的那些按人的速度运转的旧控制手段就成了瓶颈 <a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a>。</p>
+<h2 id="how-it-works">How it works<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#how-it-works" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>阶段</th><th>传统做法</th><th>AI-native 做法</th><th>提交的产物</th></tr></thead><tbody><tr><td>Plan</td><td>委员会和研讨会定需求</td><td>发起人和 agent 一起头脑风暴</td><td><code>intent.md</code></td></tr><tr><td>Design</td><td>分析师写需求，设计师解读</td><td>一次 agent 会话，受政策 skill 约束</td><td><code>spec.md</code></td></tr><tr><td>Build</td><td>手写代码和测试，事后补文档</td><td>先 plan mode，再由 agent 实现；并行会话</td><td><code>plan.md</code>、diff 和测试</td></tr><tr><td>Test</td><td>在阶段边界设 QA 关卡</td><td>agent 自我验证；CI 里持续跑 eval</td><td>测试输出、eval 结果</td></tr><tr><td>Deploy</td><td>人 review 每一行</td><td>agentic review 过一遍，通过分支保护由人批准；hook 作为关卡</td><td>带发现的 PR</td></tr><tr><td>Maintain</td><td>人盯着生产环境</td><td>确定性的检测调用 agent；发现作为 intent 重新进入</td><td>事故记录 → 新的 <code>intent.md</code></td></tr></tbody></table></div>
+<p>所有单元格：<a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a>。</p>
+<ul>
+<li><strong>产物链</strong>：一份被接受的 <code>intent.md</code> 触发 design，一份被批准的 <code>spec.md</code> 触发 plan mode，一个 merge 的 PR 触发流水线，一个被越过的控制区间写出下一份 <code>intent.md</code>。采用的过程从每个阶段手动写 prompt 开始，到每个被接受的产物触发下一道关卡结束 <a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a>。</li>
+<li><strong>审计轨迹</strong>：commit 链记录了谁要了什么、agent 产出了什么、谁批准了它 <a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a>。</li>
+<li><strong>自主的边界</strong>：agent 可以一路做到生产关卡，但过不去；写代码的 agent 没有途径批准它；自主程度按环境分级 <a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a>。</li>
+<li><strong>闭环</strong>：检测保持确定性（滚动基线、σ 区间）；1σ 记日志，2σ 触发一次只读诊断，3σ 允许 agent 提出一个 PR 或一个预先批准的 runbook <a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a>。</li>
+<li><strong>控制手段</strong>从建议性到确定性分层；见 <a href="../concepts/Advisory-and-deterministic-controls" class="internal alias" data-slug="concepts/Advisory-and-deterministic-controls">Advisory and deterministic controls</a>。</li>
+</ul>
+<h2 id="evidence">Evidence<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#evidence" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>构建缩短到几个小时，而规划、review/测试和部署仍然按人的速度耗时，所以瓶颈转移到它们身上 <a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a>。</li>
+<li>一旦 agent 写了 diff 的大部分，人工逐行 review 就无法扩展；人的注意力转向意图和风险 <a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a>。</li>
+<li>在 Claude Code 的 agent view 里，并行的后台会话各自在自己的 git worktree 里编辑，结束时 commit、push 一个分支并开一个 draft PR，从不 merge，也从不 push 到 <code>main</code>，这就把「agent 不能批准自己的代码」这条边界放进了工具的默认行为里 <a href="../sources/Claude-Code-docs---Agent-view#文件隔离与-git" class="internal alias" data-slug="sources/Claude-Code-docs---Agent-view">文件隔离与 git</a>。</li>
+<li>agent view 按状态给会话分组，人只在 <code>Needs input</code> 或 <code>Ready for review</code> 时介入，这是把人的注意力集中在关卡上的一种工具形式 <a href="../sources/Claude-Code-docs---Agent-view#按状态监控" class="internal alias" data-slug="sources/Claude-Code-docs---Agent-view">按状态监控</a>。</li>
+<li>并行的成本是线性的：十个后台会话消耗订阅额度的速度大约是一个的十倍 <a href="../sources/Claude-Code-docs---Agent-view#托管与限制" class="internal alias" data-slug="sources/Claude-Code-docs---Agent-view">托管与限制</a>。</li>
+<li>在 <a href="../concepts/Agent-loop" class="internal alias" data-slug="concepts/Agent-loop">Agent loop</a> 里，产物链按计划运行：一个早上的分诊 skill 把发现写进一个状态文件，sub-agent 在 worktree 里起草和 review 修复，connector 开 PR，循环处理不了的东西落进人的分诊收件箱 <a href="../sources/Addy-Osmani---Loop-Engineering#一个端到端的-loop" class="internal alias" data-slug="sources/Addy-Osmani---Loop-Engineering">一个端到端的 loop</a>。</li>
+<li>无人值守的循环让人剩下的工作更加突出：验证，理解不是自己写的代码，以及对循环交回来的东西保持自己的看法 <a href="../sources/Addy-Osmani---Loop-Engineering#loop-不做的事" class="internal alias" data-slug="sources/Addy-Osmani---Loop-Engineering">loop 不做的事</a>。</li>
+<li>每个 play 都配有读自 git、PR 元数据、CI 和事故跟踪系统的先行和滞后指标，但来源没有报告任何实测结果 <a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a>。</li>
+<li><a href="../topics/Knowledge-base-practice#llm-wiki-pattern" class="internal alias" data-slug="topics/Knowledge-base-practice">LLM Wiki pattern</a> 有同样的形态：不可修改的输入，由 LLM 写的产物，约束它的 schema，以及一个把发现反馈回去的定期检查（lint），就像这里的 eval 和控制区间。这个对比是本 Wiki 自己的，不是任何一份来源的论断；见 <a href="../topics/Engineering-workflow#thesis" class="internal alias" data-slug="topics/Engineering-workflow">Engineering workflow</a>。</li>
+<li>外来的工作在构建之前需要自己的关卡：一个分诊 skill 先复现报告的 bug，或者运行外部 PR 的测试，然后才写 agent 简报，简报点名的是类型和行为契约，而不是文件路径，这样在 issue 等待期间它仍然有效 <a href="../sources/Matt-Pocock-skills-docs---triage#先核实再写简报" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---triage">先核实，再写简报</a>。</li>
+<li>一条独立的实践者链条对应 plan 和 design 两个阶段：一个访谈 skill（<a href="../concepts/Grilling" class="internal" data-slug="concepts/Grilling">Grilling</a>）和人一起定下计划，在仓库里记录术语和 ADR，然后同一段对话变成 spec；没有落到文件里的决定，在 context 被清掉时就丢了 <a href="../sources/Matt-Pocock-skills-docs---grill-with-docs#留下的文字记录" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---grill-with-docs">留下的文字记录</a>。</li>
+<li>实践者的指南把 spec 当作快照，而不是需要维护的产物：它记录的是一段即将被清掉的对话里的决定，在从实现中得到第一个教训时就过时了，交付之后就可以丢弃，而术语表和 ADR 才是留下来的东西 <a href="../sources/Matt-Pocock-skills-docs---to-spec#spec-是一份决策记录" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---to-spec">spec 是一份决策记录</a>。playbook 则把 <code>spec.md</code> 留在提交的链条里，作为审计轨迹的一部分 <a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a>；两者的分歧在于 spec 要不要维护，而不在于要不要提交。</li>
+<li>只有当构建横跨好几个会话时，spec 这一步才值得它的成本；在单会话的工作上，它多加了一个综合步骤，而模型可能在这一步漂移 <a href="../sources/Matt-Pocock-skills-docs---to-spec#什么时候用" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---to-spec">什么时候用</a>。</li>
+<li>工作的切分方式决定了 agent 的返工：一组按层切分的 26 张工单，每关闭一张大约要跑二十次 agent，其中四分之三是返工，团队把原因追溯到切分方式；替代方案是按一个全新 context window 的大小切出的 <a href="../topics/Engineering-workflow#vertical-slice" class="internal alias" data-slug="topics/Engineering-workflow">垂直切片</a> <a href="../sources/Matt-Pocock-skills-docs---to-tickets#曳光弹而不是分层" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---to-tickets">曳光弹，而不是分层</a>。</li>
+<li>PR 正文可以按风险分配人的 review：一个实践者模板在每个 PR 的结尾判断这是单向门还是双向门，并写明影响范围，这样 reviewer 可以快速扫过可撤销的改动，在不可撤销的改动上放慢 <a href="../sources/Matt-Pocock-skills-docs---pr#模板" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---pr">模板</a>。这是把人的注意力转向意图和风险的一种具体形式 <a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a>。</li>
+<li>agent 会跳过的步骤，是被挪走而不是被强制：一个实践者的测试先行 skill 去掉了重构阶段，因为 agent 几乎从来不做，并把重构交给一个单独的 review 会话 <a href="../sources/Matt-Pocock-skills-docs---tdd#循环和它的-seam" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---tdd">循环和它的 seam</a>。</li>
+<li>一位实践者把 playbook 的瓶颈论点重新表述为一个阶梯：在 10x，瓶颈是验证（eval、视觉回归、性能预算、契约测试、flag、写下来的成功标准），在 100x 是决策，所以构建快十倍却不做验证的团队，经营的是一个堆满做完却没交付的工作的仓库 <a href="../sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck#阶梯" class="internal alias" data-slug="sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck">阶梯</a> <a href="../sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck#在-10x-和-100x-拦住你的是什么" class="internal alias" data-slug="sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck">在 10x 和 100x 拦住你的是什么</a>。见 <a href="../topics/Working-with-AI#ambition-ladder" class="internal alias" data-slug="topics/Working-with-AI">Ambition ladder</a>。</li>
+</ul>
+<h2 id="contradictions">Contradictions<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#contradictions" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Contradiction </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a> 把 <code>spec.md</code> 留在提交的产物链里，作为审计轨迹的一部分，与工作一起维护。<a href="../sources/Matt-Pocock-skills-docs---to-spec#spec-是一份决策记录" class="internal alias" data-slug="sources/Matt-Pocock-skills-docs---to-spec">spec 是一份决策记录</a> 则把 spec 当作决定的快照，在从实现中得到第一个教训时就过时，交付之后可以丢弃；术语表和 ADR 才是留下来的东西。</p>
+</div>
+</blockquote>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Contradiction </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><a href="../sources/Anthropic---AI-native-SDLC-playbook#key-claims" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">Key claims</a> 把交付建立在提交的 <code>intent.md</code> → <code>spec.md</code> → <code>plan.md</code> 之上；<a href="../sources/pstack-docs---Overview#没有规划类-skill" class="internal alias" data-slug="sources/pstack-docs---Overview">没有规划类 skill</a> 不提供任何规划类 skill，因为「最好的 spec 就是代码」。</p>
+</div>
+</blockquote>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Contradiction </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><a href="../sources/Anthropic---AI-native-SDLC-playbook#各阶段的-play" class="internal alias" data-slug="sources/Anthropic---AI-native-SDLC-playbook">各阶段的 play</a> 在 merge 关卡上保留一位人类 code owner（写代码的 agent 不能批准它），并建议从两三个并行会话开始，因为上限是一个人能 review 多少条工作流。<a href="../sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck#阶梯" class="internal alias" data-slug="sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck">阶梯</a> 说在 10x 那一级，大多数改动不经逐行 review 就 merge，而 <a href="../sources/AI-Engineer---Lauren-Tan---All-code-is-slop#先打地基再建工厂" class="internal alias" data-slug="sources/AI-Engineer---Lauren-Tan---All-code-is-slop">先打地基，再建工厂</a> 报告了自动 merge 由 fuzz 发现的修复 PR，因为大部分产品代码不再需要深入的人工 review。两者都没有报告漏出去的缺陷；回滚率是唯一的结果指标，而且是自己报告的 <a href="../sources/AI-Engineer---Lauren-Tan---All-code-is-slop#结果" class="internal alias" data-slug="sources/AI-Engineer---Lauren-Tan---All-code-is-slop">结果</a>。</p>
+</div>
+</blockquote>
+<h2 id="related">Related<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#related" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../concepts/Agent-loop" class="internal alias" data-slug="concepts/Agent-loop">Agent loop</a></li>
+<li><a href="../concepts/Parallel-agent-sessions" class="internal alias" data-slug="concepts/Parallel-agent-sessions">Parallel agent sessions</a></li>
+<li><a href="../concepts/Skill" class="internal" data-slug="concepts/Skill">Skill</a></li>
+<li><a href="../concepts/Advisory-and-deterministic-controls" class="internal alias" data-slug="concepts/Advisory-and-deterministic-controls">Advisory and deterministic controls</a></li>
+<li><a href="../concepts/Agent-instruction-file" class="internal alias" data-slug="concepts/Agent-instruction-file">Agent instruction file</a></li>
+<li><a href="../entities/Claude-Code" class="internal alias" data-slug="entities/Claude-Code">Claude Code</a></li>
+<li><a href="../topics/Knowledge-base-practice#llm-wiki-pattern" class="internal alias" data-slug="topics/Knowledge-base-practice">LLM Wiki pattern</a></li>
+<li><a href="../entities/Matt-Pocock-skills" class="internal alias" data-slug="entities/Matt-Pocock-skills">Matt Pocock skills</a></li>
+<li><a href="../concepts/Grilling" class="internal" data-slug="concepts/Grilling">Grilling</a></li>
+<li><a href="../topics/Engineering-workflow#seam" class="internal alias" data-slug="topics/Engineering-workflow">Seam</a></li>
+<li><a href="../topics/Working-with-AI#ambition-ladder" class="internal alias" data-slug="topics/Working-with-AI">Ambition ladder</a></li>
+<li><a href="../topics/Engineering-workflow#vertical-slice" class="internal alias" data-slug="topics/Engineering-workflow">Vertical slice</a></li>
+<li><a href="../concepts/Issue-tracker" class="internal alias" data-slug="concepts/Issue-tracker">Issue tracker</a></li>
+</ul></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>关系图谱</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-2" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#how-it-works" data-for="how-it-works">How it works</a></li><li class="depth-0"><a href="#evidence" data-for="evidence">Evidence</a></li><li class="depth-0"><a href="#contradictions" data-for="contradictions">Contradictions</a></li><li class="depth-0"><a href="#related" data-for="related">Related</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>反向链接</h3><ul id="list-2" class="overflow"><li><a href="../concepts/Advisory-and-deterministic-controls" class="internal">Advisory and deterministic controls</a></li><li><a href="../concepts/Agent-instruction-file" class="internal">Agent instruction file</a></li><li><a href="../concepts/Agent-loop" class="internal">Agent loop</a></li><li><a href="../concepts/Eval" class="internal">Eval</a></li><li><a href="../concepts/Grilling" class="internal">Grilling</a></li><li><a href="../concepts/Issue-tracker" class="internal">Issue tracker</a></li><li><a href="../concepts/Parallel-agent-sessions" class="internal">Parallel agent sessions</a></li><li><a href="../concepts/Skill" class="internal">Skill</a></li><li><a href="../entities/Claude-Code" class="internal">Claude Code</a></li><li><a href="../entities/Matt-Pocock-skills" class="internal">Matt Pocock skills</a></li><li><a href="../" class="internal">首页</a></li><li><a href="../sources/Addy-Osmani---Loop-Engineering" class="internal">Addy Osmani - Loop Engineering</a></li><li><a href="../sources/Addy-Osmani---Your-ambition-is-your-agent's-bottleneck" class="internal">Addy Osmani - Your ambition is your agent's bottleneck</a></li><li><a href="../sources/Anthropic---AI-native-SDLC-playbook" class="internal">Anthropic - AI-native SDLC playbook</a></li><li><a href="../sources/Claude-Code-docs---Agent-view" class="internal">Claude Code docs - Agent view</a></li><li><a href="../sources/Matt-Pocock-skills-docs---pr" class="internal">Matt Pocock skills docs - pr</a></li><li><a href="../sources/Matt-Pocock-skills-docs---to-spec" class="internal">Matt Pocock skills docs - to-spec</a></li><li><a href="../sources/Matt-Pocock-skills-docs---triage" class="internal">Matt Pocock skills docs - triage</a></li><li><a href="../sources/Uber-Engineering---How-Uber-evals-1-million-agent-skill-invocations-a-month" class="internal">Uber Engineering - How Uber evals 1 million agent skill invocations a month</a></li><li><a href="../sources/pstack-docs---Overview" class="internal">pstack docs - Overview</a></li><li><a href="../topics/Engineering-workflow" class="internal">Engineering workflow</a></li><li><a href="../topics/Knowledge-base-practice" class="internal">Knowledge base practice</a></li><li><a href="../topics/Working-with-AI" class="internal">Working with AI</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul><li><a href="https://kelvin.ink">Blog（本周在学什么）</a></li><li><a href="https://github.com/kelvinlee97">GitHub</a></li></ul></footer></div></div></body><script type="application/javascript">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module">function f(i,e){if(!i)return;function r(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function t(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}i?.addEventListener("click",r),window.addCleanup(()=>i?.removeEventListener("click",r)),document.addEventListener("keydown",t),window.addCleanup(()=>document.removeEventListener("keydown",t))}function y(i){for(;i.firstChild;)i.removeChild(i.firstChild)}var h=class{constructor(e,r){this.container=e;this.content=r;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),r=this.onMouseMove.bind(this),t=this.onMouseUp.bind(this),o=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",r),document.addEventListener("mouseup",t),window.addEventListener("resize",o),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",r),()=>document.removeEventListener("mouseup",t),()=>window.removeEventListener("resize",o))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let r=this.createButton("+",()=>this.zoom(.1)),t=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(t),e.appendChild(o),e.appendChild(r),this.container.appendChild(e)}createButton(e,r){let t=document.createElement("button");return t.textContent=e,t.className="mermaid-control-button",t.addEventListener("click",r),window.addCleanup(()=>t.removeEventListener("click",r)),t}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}zoom(e){let r=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),t=this.content.getBoundingClientRect(),o=t.width/2,n=t.height/2,c=r-this.scale;this.currentPan.x-=o*c,this.currentPan.y-=n*c,this.scale=r,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){this.scale=1;let e=this.content.querySelector("svg");this.currentPan={x:e.getBoundingClientRect().width/2,y:e.getBoundingClientRect().height/2},this.updateTransform()}},C=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],E;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;E||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let r=E.default,t=new WeakMap;for(let n of e)t.set(n,n.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let a=t.get(s);a&&(s.innerHTML=a)}let n=C.reduce((s,a)=>(s[a]=window.getComputedStyle(document.documentElement).getPropertyValue(a),s),{}),c=document.documentElement.getAttribute("saved-theme")==="dark";r.initialize({startOnLoad:!1,securityLevel:"loose",theme:c?"dark":"base",themeVariables:{fontFamily:n["--codeFont"],primaryColor:n["--light"],primaryTextColor:n["--darkgray"],primaryBorderColor:n["--tertiary"],lineColor:n["--darkgray"],secondaryColor:n["--secondary"],tertiaryColor:n["--tertiary"],clusterBkg:n["--light"],edgeLabelBackground:n["--highlight"]}}),await r.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let n=0;n<e.length;n++){let v=function(){let g=l.querySelector("#mermaid-space"),m=l.querySelector(".mermaid-content");if(!m)return;y(m);let w=c.querySelector("svg").cloneNode(!0);m.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new h(g,m)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},c=e[n],s=c.parentElement,a=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(a),L=a.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),f(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="../postscript.js" type="module"></script></html>
