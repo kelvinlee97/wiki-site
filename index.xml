@@ -10,61 +10,61 @@
     <link>https://wiki.kelvin.ink/sources/%E5%B0%8FLin%E8%AF%B4---Why-the-world-is-in-a-sovereign-debt-crisis-at-once</link>
     <guid>https://wiki.kelvin.ink/sources/%E5%B0%8FLin%E8%AF%B4---Why-the-world-is-in-a-sovereign-debt-crisis-at-once</guid>
     <description><![CDATA[ TL;DR 小Lin说（@xiao_lin_shuo）的一期约 22 分钟财经讲解：美、法、日、英的长期国债收益率同时升到近二三十年高点，不能单用通胀或霍尔木兹海峡来解释。统一的因果链是政府债务已经很高、开支压不下去，同时长期债买家变少、变紧张、在撤退，于是长期利率和借债成本一起上升，再反过来恶化财政，形成债务陷阱。中国是反例：内需不足、央行维持宽松、资金涌入国债，利率走低。她把后次贷危机十年的零利率比作一场过长的暑假，并说应对办法留到下期。 Key claims 现象，以及为什么「通胀加息」不够 最近几个月，美国、法国、日本、英国等国的长期国债收益率达到近二三十年最高点，同时滑入她所说的债务... ]]></description>
-    <pubDate>Wed, 09 Dec 2026 09:16:08 GMT</pubDate>
+    <pubDate>Thu, 10 Dec 2026 03:14:55 GMT</pubDate>
   </item><item>
     <title>pstack docs - poteto-mode</title>
     <link>https://wiki.kelvin.ink/sources/pstack-docs---poteto-mode</link>
     <guid>https://wiki.kelvin.ink/sources/pstack-docs---poteto-mode</guid>
     <description><![CDATA[ TL;DR /poteto-mode 的 SKILL.md，它是 pstack 的入口 skill（「poteto 的 agent 风格」）。它列出了「触发条件 → skill」的路由、24 条 principle 的内联索引及各自的适用场景、自主行事的规则（可撤回的工作直接做，只在不可撤回的写操作前暂停）、subagent 的默认做法（用新的 subagent、每个角色明确指定模型、父 agent 对每个结果负责）、回复风格，以及 22 个 playbook；playbook 的步骤要先复制进 todo 清单。 Key claims 不可商量的规则 每次回复都要说出影响了某个决定的每一条 p... ]]></description>
-    <pubDate>Wed, 09 Dec 2026 09:16:08 GMT</pubDate>
+    <pubDate>Thu, 10 Dec 2026 03:14:55 GMT</pubDate>
   </item><item>
     <title>pstack docs - no-prose</title>
     <link>https://wiki.kelvin.ink/sources/pstack-docs---no-prose</link>
     <guid>https://wiki.kelvin.ink/sources/pstack-docs---no-prose</guid>
     <description><![CDATA[ TL;DR pstack 里 /no-prose 的 SKILL.md：清点范围内每一段面向 agent 的文字；删掉代码或现有检查已经强制执行了的说法；把其余能机械强制的部分转成代码、类型、lint 或测试；剩下的文字，只有在一次事先登记、三组对照的 blinded ablation 中胜过更少的文字组合，才保留。 Key claims 清点和分类 范围：AGENTS.md、CLAUDE.md、.cursor/rules/**、.cursor/skills/**、架构和 spec 文档；记录修改前后的字节大小；按每条说法（而不是每个文件）分类：复述了代码或类型、可以机械强制、无法再简化的判断... ]]></description>
-    <pubDate>Wed, 09 Dec 2026 09:16:08 GMT</pubDate>
-  </item><item>
-    <title>pstack docs - correct</title>
-    <link>https://wiki.kelvin.ink/sources/pstack-docs---correct</link>
-    <guid>https://wiki.kelvin.ink/sources/pstack-docs---correct</guid>
-    <description><![CDATA[ TL;DR pstack 里 /correct 的 SKILL.md：找出 agent 在一个仓库里反复犯的错，让每一类错都不可能再发生。先尝试从架构上解决，其次是类型，再其次是一条报错信息直接写明修法的 lint，然后是测试，文档放在最后。每个新加的检查都必须证明它能在一次真实发生过的错误上失败；agent instruction file 里维护一张表，把每条规则和执行它的机制配对。 Key claims 按最坏情况的贡献者来设计 「假设每个贡献者都是一个 agent：它只看得到自己打开的文件，照抄最近的例子，走最短的能编译通过的路。」把仓库设计成：从一个文件看起来对的改动，对整个仓库也是... ]]></description>
-    <pubDate>Wed, 09 Dec 2026 09:16:08 GMT</pubDate>
+    <pubDate>Thu, 10 Dec 2026 03:14:55 GMT</pubDate>
   </item><item>
     <title>pstack docs - build-the-lever</title>
     <link>https://wiki.kelvin.ink/sources/pstack-docs---build-the-lever</link>
     <guid>https://wiki.kelvin.ink/sources/pstack-docs---build-the-lever</guid>
     <description><![CDATA[ TL;DR pstack 的 24 个「一条规则」式 principle skill 之一：任何不简单的工作，都要先造一个能完成它或证明它的最小工具（codemod、脚本、生成器、可重跑的检查，或者一个让被委派者照着做的 skill），而不是手工去做。门槛是「是否简单」，不是「是否重复」；应用了这条原则，diff 里就一定要留下一个文件。 Key claims 规则 「门槛是是否简单，不是是否重复。」（“The bar is triviality, not repetition.“）只有在改一两处显而易见的地方时才可以不造工具。见 Encode lessons in structure。 第一... ]]></description>
-    <pubDate>Wed, 09 Dec 2026 09:16:08 GMT</pubDate>
+    <pubDate>Thu, 10 Dec 2026 03:14:55 GMT</pubDate>
   </item><item>
-    <title>pstack docs - Steer with principle names</title>
-    <link>https://wiki.kelvin.ink/sources/pstack-docs---Steer-with-principle-names</link>
-    <guid>https://wiki.kelvin.ink/sources/pstack-docs---Steer-with-principle-names</guid>
-    <description><![CDATA[ TL;DR pstack 指南第 8 章。pstack 把 24 条 principle 做成「一条规则」式的 skill，/poteto-mode 在每个多步骤任务开始时都会读它们；用户从不调用它们，而是在任务中途用它们的名字来引导，因为一个名字就指向 agent 已经读过的一整条规则。agent 必须说明它引用的每条 principle 改变了哪个决定。 Key claims 用名字来引导 「你不调用 principle。你用它们的名字来引导。」（“You don’t invoke principles. ]]></description>
-    <pubDate>Wed, 09 Dec 2026 09:16:08 GMT</pubDate>
+    <title>pstack docs - correct</title>
+    <link>https://wiki.kelvin.ink/sources/pstack-docs---correct</link>
+    <guid>https://wiki.kelvin.ink/sources/pstack-docs---correct</guid>
+    <description><![CDATA[ TL;DR pstack 里 /correct 的 SKILL.md：找出 agent 在一个仓库里反复犯的错，让每一类错都不可能再发生。先尝试从架构上解决，其次是类型，再其次是一条报错信息直接写明修法的 lint，然后是测试，文档放在最后。每个新加的检查都必须证明它能在一次真实发生过的错误上失败；agent instruction file 里维护一张表，把每条规则和执行它的机制配对。 Key claims 按最坏情况的贡献者来设计 「假设每个贡献者都是一个 agent：它只看得到自己打开的文件，照抄最近的例子，走最短的能编译通过的路。」把仓库设计成：从一个文件看起来对的改动，对整个仓库也是... ]]></description>
+    <pubDate>Thu, 10 Dec 2026 03:14:55 GMT</pubDate>
   </item><item>
     <title>pstack docs - Subtract Before You Add</title>
     <link>https://wiki.kelvin.ink/sources/pstack-docs---Subtract-Before-You-Add</link>
     <guid>https://wiki.kelvin.ink/sources/pstack-docs---Subtract-Before-You-Add</guid>
     <description><![CDATA[ TL;DR pstack 的 24 个「一条规则」式 principle skill 之一，归在核心类。适用时机是为一次新增、重构或重写排顺序：先删掉死代码、重复的校验和空壳引用，再在更简单的底子上往上建。默认做减法；离开时，设计应比进来时略简单、能力略强，对外表面相同或更小。 Key claims 适用时机 description 写明：在为一次 addition、refactor 或 rewrite 排顺序时应用。先去掉 dead code、redundant validators 和 stub references，再在更简单的底子上构建。见 Subtract Before You Ad... ]]></description>
-    <pubDate>Wed, 09 Dec 2026 09:16:08 GMT</pubDate>
+    <pubDate>Thu, 10 Dec 2026 03:14:55 GMT</pubDate>
+  </item><item>
+    <title>pstack docs - Steer with principle names</title>
+    <link>https://wiki.kelvin.ink/sources/pstack-docs---Steer-with-principle-names</link>
+    <guid>https://wiki.kelvin.ink/sources/pstack-docs---Steer-with-principle-names</guid>
+    <description><![CDATA[ TL;DR pstack 指南第 8 章。pstack 把 24 条 principle 做成「一条规则」式的 skill，/poteto-mode 在每个多步骤任务开始时都会读它们；用户从不调用它们，而是在任务中途用它们的名字来引导，因为一个名字就指向 agent 已经读过的一整条规则。agent 必须说明它引用的每条 principle 改变了哪个决定。 Key claims 用名字来引导 「你不调用 principle。你用它们的名字来引导。」（“You don’t invoke principles. ]]></description>
+    <pubDate>Thu, 10 Dec 2026 03:14:55 GMT</pubDate>
   </item><item>
     <title>pstack docs - Overview</title>
     <link>https://wiki.kelvin.ink/sources/pstack-docs---Overview</link>
     <guid>https://wiki.kelvin.ink/sources/pstack-docs---Overview</guid>
     <description><![CDATA[ TL;DR pstack 的 README。pstack 是 Lauren Tan（poteto）放在 cursor/plugins 仓库里的开源 agent plugin：她说这是她每天在 Cursor 用来交付工作的那套 skill。它的主张是「想走得快，先走得深」：一个入口 skill /poteto-mode 把任务分派给 22 个 playbook 之一，并在各个步骤需要时调用其他 skill（设计、并行比拼、多模型 review、验证、文字清理），这样就能放心地让几个 agent 并行运行。它附带 24 个「一条规则」式的 principle skill、两个 subagent、按... ]]></description>
-    <pubDate>Wed, 09 Dec 2026 09:16:08 GMT</pubDate>
-  </item><item>
-    <title>pstack docs - Make it yours</title>
-    <link>https://wiki.kelvin.ink/sources/pstack-docs---Make-it-yours</link>
-    <guid>https://wiki.kelvin.ink/sources/pstack-docs---Make-it-yours</guid>
-    <description><![CDATA[ TL;DR pstack 指南第 9 章：怎么把 pstack 改造成适合你自己的工作。从小处开始，只有当某个失败反复出现时，才加一个 skill 或检查；从你的 transcript 里生成一个个人 mode；在仓库里修掉反复出现的错误，排序是架构 → 类型和 lint → 测试 → 文档，永远不是「让 reviewer 去抓」；用 blinded ablation 修剪面向 agent 的文字；每次改 skill 都先盲测，再信任它。 Key claims 从小处开始 「从比你想象的更小处开始」：平实地写 prompt，观察 agent 在哪里失败，同一个失败出现两次时，再加一个 skil... ]]></description>
-    <pubDate>Wed, 09 Dec 2026 09:16:08 GMT</pubDate>
+    <pubDate>Thu, 10 Dec 2026 03:14:55 GMT</pubDate>
   </item><item>
     <title>pstack docs - Laziness Protocol</title>
     <link>https://wiki.kelvin.ink/sources/pstack-docs---Laziness-Protocol</link>
     <guid>https://wiki.kelvin.ink/sources/pstack-docs---Laziness-Protocol</guid>
     <description><![CDATA[ TL;DR pstack 的 24 个「一条规则」式 principle skill 之一，归在核心类。适用时机是重构、评估 diff 大小，或忍不住想加 abstraction、layer、signal threading。两条规则：Consolidate decisions（同一个判断只放在一处，把结果当 flag 传下去）和 Minimize the diff（做能解决问题的最小改动；更少的行数胜过「elegant」的样板代码）。 Key claims 适用时机 description 写明：在重构、评估 diff 大小，或忍不住想加 abstraction、layer、signal t... ]]></description>
-    <pubDate>Wed, 09 Dec 2026 09:16:08 GMT</pubDate>
+    <pubDate>Thu, 10 Dec 2026 03:14:55 GMT</pubDate>
+  </item><item>
+    <title>pstack docs - Make it yours</title>
+    <link>https://wiki.kelvin.ink/sources/pstack-docs---Make-it-yours</link>
+    <guid>https://wiki.kelvin.ink/sources/pstack-docs---Make-it-yours</guid>
+    <description><![CDATA[ TL;DR pstack 指南第 9 章：怎么把 pstack 改造成适合你自己的工作。从小处开始，只有当某个失败反复出现时，才加一个 skill 或检查；从你的 transcript 里生成一个个人 mode；在仓库里修掉反复出现的错误，排序是架构 → 类型和 lint → 测试 → 文档，永远不是「让 reviewer 去抓」；用 blinded ablation 修剪面向 agent 的文字；每次改 skill 都先盲测，再信任它。 Key claims 从小处开始 「从比你想象的更小处开始」：平实地写 prompt，观察 agent 在哪里失败，同一个失败出现两次时，再加一个 skil... ]]></description>
+    <pubDate>Thu, 10 Dec 2026 03:14:55 GMT</pubDate>
   </item>
     </channel>
   </rss>
