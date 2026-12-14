@@ -6,17 +6,83 @@
       <description>最近的20条笔记 on Kelvin&#039;s LLM Wiki</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>AI-native SDLC</title>
+    <link>https://wiki.kelvin.ink/concepts/AI-native-SDLC</link>
+    <guid>https://wiki.kelvin.ink/concepts/AI-native-SDLC</guid>
+    <description><![CDATA[ SDLC 作为一个由提交进仓库的产物构成的循环，每个阶段都有 agent，人在关卡处把关 ]]></description>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Advisory and deterministic controls</title>
+    <link>https://wiki.kelvin.ink/concepts/Advisory-and-deterministic-controls</link>
+    <guid>https://wiki.kelvin.ink/concepts/Advisory-and-deterministic-controls</guid>
+    <description><![CDATA[ 指令文件和 skill 让违规变少；hook 和 managed settings 让违规几乎不可能 ]]></description>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Agent instruction file</title>
+    <link>https://wiki.kelvin.ink/concepts/Agent-instruction-file</link>
+    <guid>https://wiki.kelvin.ink/concepts/Agent-instruction-file</guid>
+    <description><![CDATA[ 每次会话都读取的 CLAUDE.md / AGENTS.md；Cursor 还记录了 .mdc project rules；各来源对重复的错误该写回其中还是移到检查里存在分歧 ]]></description>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Agent loop</title>
+    <link>https://wiki.kelvin.ink/concepts/Agent-loop</link>
+    <guid>https://wiki.kelvin.ink/concepts/Agent-loop</guid>
+    <description><![CDATA[ 一个替你给编码 agent 发 prompt 的系统：定时发现工作、隔离的 worker、maker-checker 式的 sub-agent、磁盘上的状态 ]]></description>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Git worktree</title>
+    <link>https://wiki.kelvin.ink/concepts/Git-worktree</link>
+    <guid>https://wiki.kelvin.ink/concepts/Git-worktree</guid>
+    <description><![CDATA[ 同一个仓库上、在自己分支上的第二个工作文件夹；并行 agent 的文件隔离单元，共享的 ref、设置和输出仍会在合并时相遇 ]]></description>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Parallel agent sessions</title>
+    <link>https://wiki.kelvin.ink/concepts/Parallel-agent-sessions</link>
+    <guid>https://wiki.kelvin.ink/concepts/Parallel-agent-sessions</guid>
+    <description><![CDATA[ 多个隔离的 agent 会话处理相互独立的任务，由一个人引导和 review；按协调者比较 Claude Code 的五种方式 ]]></description>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Skill</title>
+    <link>https://wiki.kelvin.ink/concepts/Skill</link>
+    <guid>https://wiki.kelvin.ink/concepts/Skill</guid>
+    <description><![CDATA[ 受版本控制的 SKILL.md，正文只在被调用时加载；打包流程和组织知识；一种建议性控制 ]]></description>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Subagent</title>
+    <link>https://wiki.kelvin.ink/concepts/Subagent</link>
+    <guid>https://wiki.kelvin.ink/concepts/Subagent</guid>
+    <description><![CDATA[ 一个会话为旁支任务启动的 worker；有自己的 context，返回摘要；在循环里充当检查者 ]]></description>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Claude Code</title>
+    <link>https://wiki.kelvin.ink/entities/Claude-Code</link>
+    <guid>https://wiki.kelvin.ink/entities/Claude-Code</guid>
+    <description><![CDATA[ Anthropic 的 agentic 编码 CLI；plan mode、hook、设置、skill、后台会话、agent view、plugin、mod 和循环基本组件（/loop、/goal） ]]></description>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Matt Pocock skills</title>
+    <link>https://wiki.kelvin.ink/entities/Matt-Pocock-skills</link>
+    <guid>https://wiki.kelvin.ink/entities/Matt-Pocock-skills</guid>
+    <description><![CDATA[ Matt Pocock 为编码 agent 做的开源 skill 集：基于 issue tracker 的 grill → spec → tickets → implement → review → retro，加上入口匝道和独立 skill ]]></description>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
     <title>首页</title>
     <link>https://wiki.kelvin.ink/</link>
     <guid>https://wiki.kelvin.ink/</guid>
     <description><![CDATA[ Kelvin 的个人知识库，目前以 AI engineering 为主，也收投资和宏观。Kelvin 挑选来源，LLM 按 Karpathy 的 LLM Wiki 模式读完每一份，写成互相链接的中文页面，每条论断都链接到出处。第一次来可以先读 Synthesis 的总论点，或者从下面的主题页开始；还没有定论的问题都列在 Synthesis 的 Open tensions 里。 ]]></description>
-    <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>Synthesis</title>
     <link>https://wiki.kelvin.ink/synthesis/Synthesis</link>
     <guid>https://wiki.kelvin.ink/synthesis/Synthesis</guid>
     <description><![CDATA[ 当 LLM 解放了某一步，约束就转移到它周围的步骤；共同的杠杆是 agent 受版本控制的环境，跨多个仓库时可以是 agent 总是从那里开始的一个 home repo；各来源对纠正该写进指令文件、agent 记忆还是检查存在分歧；同样的基本组件通过桌面应用的菜单也触达了非程序员 ]]></description>
-    <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Engineering workflow</title>
+    <link>https://wiki.kelvin.ink/topics/Engineering-workflow</link>
+    <guid>https://wiki.kelvin.ink/topics/Engineering-workflow</guid>
+    <description><![CDATA[ 用 agent 做软件：并行会话、AI-native SDLC、工单拆分，以及 pstack 和 Matt Pocock 的设计词汇 ]]></description>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>Verification and rigor</title>
     <link>https://wiki.kelvin.ink/topics/Verification-and-rigor</link>
@@ -54,77 +120,11 @@
     <description><![CDATA[ agent 的运行时和上下文：context、记忆、prompt caching，以及 skill、hook、MCP、plugin 等扩展点 ]]></description>
     <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
-    <title>Engineering workflow</title>
-    <link>https://wiki.kelvin.ink/topics/Engineering-workflow</link>
-    <guid>https://wiki.kelvin.ink/topics/Engineering-workflow</guid>
-    <description><![CDATA[ 用 agent 做软件：并行会话、AI-native SDLC、工单拆分，以及 pstack 和 Matt Pocock 的设计词汇 ]]></description>
-    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
     <title>Investing and macro</title>
     <link>https://wiki.kelvin.ink/topics/Investing-and-macro</link>
     <guid>https://wiki.kelvin.ink/topics/Investing-and-macro</guid>
     <description><![CDATA[ 投资和宏观经济：目前收了主权债务陷阱 ]]></description>
     <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Knowledge base practice</title>
-    <link>https://wiki.kelvin.ink/topics/Knowledge-base-practice</link>
-    <guid>https://wiki.kelvin.ink/topics/Knowledge-base-practice</guid>
-    <description><![CDATA[ 由 LLM 维护的个人知识库：Karpathy 的 LLM Wiki 模式和 Obsidian ]]></description>
-    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Advisory and deterministic controls</title>
-    <link>https://wiki.kelvin.ink/concepts/Advisory-and-deterministic-controls</link>
-    <guid>https://wiki.kelvin.ink/concepts/Advisory-and-deterministic-controls</guid>
-    <description><![CDATA[ 指令文件和 skill 让违规变少；hook 和 managed settings 让违规几乎不可能 ]]></description>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Encode lessons in structure</title>
-    <link>https://wiki.kelvin.ink/concepts/Encode-lessons-in-structure</link>
-    <guid>https://wiki.kelvin.ink/concepts/Encode-lessons-in-structure</guid>
-    <description><![CDATA[ 把每一次重复的 agent 纠正变成架构、类型、报错点明修法的 lint 或测试；文字排最后 ]]></description>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Skill</title>
-    <link>https://wiki.kelvin.ink/concepts/Skill</link>
-    <guid>https://wiki.kelvin.ink/concepts/Skill</guid>
-    <description><![CDATA[ 受版本控制的 SKILL.md，正文只在被调用时加载；打包流程和组织知识；一种建议性控制 ]]></description>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Lauren Tan - Automate anything with Grok Bot</title>
-    <link>https://wiki.kelvin.ink/sources/Lauren-Tan---Automate-anything-with-Grok-Bot</link>
-    <guid>https://wiki.kelvin.ink/sources/Lauren-Tan---Automate-anything-with-Grok-Bot</guid>
-    <description><![CDATA[ X Article：自动化 = 目标 + 过程；先定目标，用语音倒出过程，让 bot 复述确认，给它反馈数据，最后用 routine 自动触发；文末发布 Dr Eggbot v2 模板 ]]></description>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Lauren Tan - Dr Eggbot template listings</title>
-    <link>https://wiki.kelvin.ink/sources/Lauren-Tan---Dr-Eggbot-template-listings</link>
-    <guid>https://wiki.kelvin.ink/sources/Lauren-Tan---Dr-Eggbot-template-listings</guid>
-    <description><![CDATA[ x.ai 上 Dr Eggbot v1 和 v2 两个模板页的简介：v1 要求 bot 一个任务、一种口吻、明确 anti-jobs、没有多余工具，编码 bot 达到 poteto-mode 标准；v2 改为采访目标和过程再造 bot；指令本身不公开 ]]></description>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Lauren Tan - How I shipped 2000 PRs last month</title>
-    <link>https://wiki.kelvin.ink/sources/Lauren-Tan---How-I-shipped-2000-PRs-last-month</link>
-    <guid>https://wiki.kelvin.ink/sources/Lauren-Tan---How-I-shipped-2000-PRs-last-month</guid>
-    <description><![CDATA[ X 上的 38 分钟演讲：用 Michelin kitchen 比喻信任环境；纠正按 codebase → lint → rules → skills → style guide；Dune 里禁注释、把捷径变成正确的路 ]]></description>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>pstack docs - Foundational Thinking</title>
-    <link>https://wiki.kelvin.ink/sources/pstack-docs---Foundational-Thinking</link>
-    <guid>https://wiki.kelvin.ink/sources/pstack-docs---Foundational-Thinking</guid>
-    <description><![CDATA[ pstack principle：写逻辑之前先把数据形状做对；先搭脚手架再写功能，但要先删死代码 ]]></description>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>pstack docs - Laziness Protocol</title>
-    <link>https://wiki.kelvin.ink/sources/pstack-docs---Laziness-Protocol</link>
-    <guid>https://wiki.kelvin.ink/sources/pstack-docs---Laziness-Protocol</guid>
-    <description><![CDATA[ pstack principle：偏向删除，只做能解决问题的最小改动；决定集中到一处，把结果当 flag 传下去 ]]></description>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>pstack docs - Subtract Before You Add</title>
-    <link>https://wiki.kelvin.ink/sources/pstack-docs---Subtract-Before-You-Add</link>
-    <guid>https://wiki.kelvin.ink/sources/pstack-docs---Subtract-Before-You-Add</guid>
-    <description><![CDATA[ pstack principle：先删掉死代码和重复校验，再在更简单的底子上往上建；默认做减法 ]]></description>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
   </item>
     </channel>
   </rss>

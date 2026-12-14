@@ -6,16 +6,16 @@
     <lastmod>2026-12-05T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/concepts/AI-native-SDLC</loc>
-    <lastmod>2026-12-05T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/concepts/Advisory-and-deterministic-controls</loc>
-    <lastmod>2026-12-07T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/concepts/Agent-instruction-file</loc>
-    <lastmod>2026-12-05T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/concepts/Agent-loop</loc>
-    <lastmod>2026-12-05T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/concepts/Context-window</loc>
     <lastmod>2026-12-05T00:00:00.000Z</lastmod>
@@ -27,7 +27,7 @@
     <lastmod>2026-12-05T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/concepts/Git-worktree</loc>
-    <lastmod>2026-12-05T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/concepts/Grilling</loc>
     <lastmod>2026-12-05T00:00:00.000Z</lastmod>
@@ -39,25 +39,25 @@
     <lastmod>2026-12-05T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/concepts/Parallel-agent-sessions</loc>
-    <lastmod>2026-12-05T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/concepts/Skill</loc>
-    <lastmod>2026-12-07T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/concepts/Subagent</loc>
-    <lastmod>2026-12-05T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/entities/Claude-Code</loc>
-    <lastmod>2026-12-05T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/entities/Matt-Pocock-skills</loc>
-    <lastmod>2026-12-05T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/entities/pstack</loc>
     <lastmod>2026-12-10T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/</loc>
-    <lastmod>2026-12-13T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/sources/AI-Engineer---Lauren-Tan---All-code-is-slop</loc>
     <lastmod>2026-12-05T00:00:00.000Z</lastmod>
@@ -120,9 +120,6 @@
     <lastmod>2026-12-05T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/sources/GeeksforGeeks---Service-Oriented-Architecture</loc>
-    <lastmod>2026-10-03T00:00:00.000Z</lastmod>
-  </url><url>
-    <loc>https://wiki.kelvin.ink/sources/Git-worktrees-for-parallel-Claude-Code-sessions</loc>
     <lastmod>2026-10-03T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/sources/Karpathy---Formats-for-understanding-LLM-output</loc>
@@ -276,13 +273,13 @@
     <lastmod>2026-12-07T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/synthesis/Synthesis</loc>
-    <lastmod>2026-12-13T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/topics/Agent-harness</loc>
     <lastmod>2026-12-09T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/topics/Engineering-workflow</loc>
-    <lastmod>2026-12-09T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/topics/Investing-and-macro</loc>
     <lastmod>2026-12-09T00:00:00.000Z</lastmod>
