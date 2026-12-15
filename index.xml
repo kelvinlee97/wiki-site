@@ -10,7 +10,25 @@
     <link>https://wiki.kelvin.ink/concepts/AI-native-SDLC</link>
     <guid>https://wiki.kelvin.ink/concepts/AI-native-SDLC</guid>
     <description><![CDATA[ SDLC 作为一个由提交进仓库的产物构成的循环，每个阶段都有 agent，人在关卡处把关 ]]></description>
-    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>首页</title>
+    <link>https://wiki.kelvin.ink/</link>
+    <guid>https://wiki.kelvin.ink/</guid>
+    <description><![CDATA[ Kelvin 的个人知识库，目前以 AI engineering 为主，也收投资和宏观。Kelvin 挑选来源，LLM 按 Karpathy 的 LLM Wiki 模式读完每一份，写成互相链接的中文页面，每条论断都链接到出处。第一次来可以先读 Synthesis 的总论点，或者从下面的主题页开始；还没有定论的问题都列在 Synthesis 的 Open tensions 里。 ]]></description>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Anthropic - Introducing Claude Ship</title>
+    <link>https://wiki.kelvin.ink/sources/Anthropic---Introducing-Claude-Ship</link>
+    <guid>https://wiki.kelvin.ink/sources/Anthropic---Introducing-Claude-Ship</guid>
+    <description><![CDATA[ 厂商发布（beta）：Claude review、修复 PR，并按团队的政策文件决定哪些改动可以不经人批准就 merge ]]></description>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Synthesis</title>
+    <link>https://wiki.kelvin.ink/synthesis/Synthesis</link>
+    <guid>https://wiki.kelvin.ink/synthesis/Synthesis</guid>
+    <description><![CDATA[ 当 LLM 解放了某一步，约束就转移到它周围的步骤；共同的杠杆是 agent 受版本控制的环境，跨多个仓库时可以是 agent 总是从那里开始的一个 home repo；各来源对纠正该写进指令文件、agent 记忆还是检查存在分歧；同样的基本组件通过桌面应用的菜单也触达了非程序员 ]]></description>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>Advisory and deterministic controls</title>
     <link>https://wiki.kelvin.ink/concepts/Advisory-and-deterministic-controls</link>
@@ -66,18 +84,6 @@
     <description><![CDATA[ Matt Pocock 为编码 agent 做的开源 skill 集：基于 issue tracker 的 grill → spec → tickets → implement → review → retro，加上入口匝道和独立 skill ]]></description>
     <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
-    <title>首页</title>
-    <link>https://wiki.kelvin.ink/</link>
-    <guid>https://wiki.kelvin.ink/</guid>
-    <description><![CDATA[ Kelvin 的个人知识库，目前以 AI engineering 为主，也收投资和宏观。Kelvin 挑选来源，LLM 按 Karpathy 的 LLM Wiki 模式读完每一份，写成互相链接的中文页面，每条论断都链接到出处。第一次来可以先读 Synthesis 的总论点，或者从下面的主题页开始；还没有定论的问题都列在 Synthesis 的 Open tensions 里。 ]]></description>
-    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Synthesis</title>
-    <link>https://wiki.kelvin.ink/synthesis/Synthesis</link>
-    <guid>https://wiki.kelvin.ink/synthesis/Synthesis</guid>
-    <description><![CDATA[ 当 LLM 解放了某一步，约束就转移到它周围的步骤；共同的杠杆是 agent 受版本控制的环境，跨多个仓库时可以是 agent 总是从那里开始的一个 home repo；各来源对纠正该写进指令文件、agent 记忆还是检查存在分歧；同样的基本组件通过桌面应用的菜单也触达了非程序员 ]]></description>
-    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
     <title>Engineering workflow</title>
     <link>https://wiki.kelvin.ink/topics/Engineering-workflow</link>
     <guid>https://wiki.kelvin.ink/topics/Engineering-workflow</guid>
@@ -118,12 +124,6 @@
     <link>https://wiki.kelvin.ink/topics/Agent-harness</link>
     <guid>https://wiki.kelvin.ink/topics/Agent-harness</guid>
     <description><![CDATA[ agent 的运行时和上下文：context、记忆、prompt caching，以及 skill、hook、MCP、plugin 等扩展点 ]]></description>
-    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Investing and macro</title>
-    <link>https://wiki.kelvin.ink/topics/Investing-and-macro</link>
-    <guid>https://wiki.kelvin.ink/topics/Investing-and-macro</guid>
-    <description><![CDATA[ 投资和宏观经济：目前收了主权债务陷阱 ]]></description>
     <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
   </item>
     </channel>
