@@ -1,6 +1,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url>
     <loc>https://wiki.kelvin.ink/Glossary</loc>
-    <lastmod>2026-12-09T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/comparisons/Cursor-project-rules-vs-AGENTS.md-vs-Skill</loc>
     <lastmod>2026-12-05T00:00:00.000Z</lastmod>
@@ -70,6 +70,9 @@
   </url><url>
     <loc>https://wiki.kelvin.ink/sources/Anthropic---AI-native-SDLC-playbook</loc>
     <lastmod>2026-10-02T00:00:00.000Z</lastmod>
+  </url><url>
+    <loc>https://wiki.kelvin.ink/sources/Anthropic---Building-effective-agents</loc>
+    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/sources/Anthropic---Introducing-Claude-Ship</loc>
     <lastmod>2026-12-15T00:00:00.000Z</lastmod>
