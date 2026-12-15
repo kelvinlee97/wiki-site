@@ -18,6 +18,12 @@
     <description><![CDATA[ SDLC 作为一个由提交进仓库的产物构成的循环，每个阶段都有 agent，人在关卡处把关 ]]></description>
     <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
+    <title>Subagent</title>
+    <link>https://wiki.kelvin.ink/concepts/Subagent</link>
+    <guid>https://wiki.kelvin.ink/concepts/Subagent</guid>
+    <description><![CDATA[ 一个会话为旁支任务启动的 worker；有自己的 context，返回摘要；在循环里充当检查者 ]]></description>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
     <title>首页</title>
     <link>https://wiki.kelvin.ink/</link>
     <guid>https://wiki.kelvin.ink/</guid>
@@ -36,10 +42,28 @@
     <description><![CDATA[ 厂商发布（beta）：Claude review、修复 PR，并按团队的政策文件决定哪些改动可以不经人批准就 merge ]]></description>
     <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
+    <title>Diane Sarkis - Folding subagents into the main agent loop</title>
+    <link>https://wiki.kelvin.ink/sources/Diane-Sarkis---Folding-subagents-into-the-main-agent-loop</link>
+    <guid>https://wiki.kelvin.ink/sources/Diane-Sarkis---Folding-subagents-into-the-main-agent-loop</guid>
+    <description><![CDATA[ 把领域 subagent 收回单个主循环（skill 加工具）的条件和迁移做法，用 eval 逐个验证 ]]></description>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>William Hu - Primitives of always-on agents</title>
+    <link>https://wiki.kelvin.ink/sources/William-Hu---Primitives-of-always-on-agents</link>
+    <guid>https://wiki.kelvin.ink/sources/William-Hu---Primitives-of-always-on-agents</guid>
+    <description><![CDATA[ 常驻 agent 靠事件唤醒短时运行；外围是 event inbox、timers、memory、permissions、outbox ]]></description>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
     <title>Synthesis</title>
     <link>https://wiki.kelvin.ink/synthesis/Synthesis</link>
     <guid>https://wiki.kelvin.ink/synthesis/Synthesis</guid>
     <description><![CDATA[ 当 LLM 解放了某一步，约束就转移到它周围的步骤；共同的杠杆是 agent 受版本控制的环境，跨多个仓库时可以是 agent 总是从那里开始的一个 home repo；各来源对纠正该写进指令文件、agent 记忆还是检查存在分歧；同样的基本组件通过桌面应用的菜单也触达了非程序员 ]]></description>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Agent harness</title>
+    <link>https://wiki.kelvin.ink/topics/Agent-harness</link>
+    <guid>https://wiki.kelvin.ink/topics/Agent-harness</guid>
+    <description><![CDATA[ agent 的运行时和上下文：context、记忆、prompt caching，以及 skill、hook、MCP、plugin 等扩展点 ]]></description>
     <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>Advisory and deterministic controls</title>
@@ -78,12 +102,6 @@
     <description><![CDATA[ 受版本控制的 SKILL.md，正文只在被调用时加载；打包流程和组织知识；一种建议性控制 ]]></description>
     <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
-    <title>Subagent</title>
-    <link>https://wiki.kelvin.ink/concepts/Subagent</link>
-    <guid>https://wiki.kelvin.ink/concepts/Subagent</guid>
-    <description><![CDATA[ 一个会话为旁支任务启动的 worker；有自己的 context，返回摘要；在循环里充当检查者 ]]></description>
-    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
     <title>Claude Code</title>
     <link>https://wiki.kelvin.ink/entities/Claude-Code</link>
     <guid>https://wiki.kelvin.ink/entities/Claude-Code</guid>
@@ -107,24 +125,6 @@
     <guid>https://wiki.kelvin.ink/topics/Verification-and-rigor</guid>
     <description><![CDATA[ 证明 agent 产出是对的：eval、确定性控制、形式化和运行时验证、盲测消融 ]]></description>
     <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Working with AI</title>
-    <link>https://wiki.kelvin.ink/topics/Working-with-AI</link>
-    <guid>https://wiki.kelvin.ink/topics/Working-with-AI</guid>
-    <description><![CDATA[ 人和 AI 怎么共事：野心、模型当编辑、自动化 = 目标 + 过程、routine 和 bot ]]></description>
-    <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>pstack</title>
-    <link>https://wiki.kelvin.ink/entities/pstack</link>
-    <guid>https://wiki.kelvin.ink/entities/pstack</guid>
-    <description><![CDATA[ Lauren Tan 的 agent plugin：/poteto-mode 统领 22 个 playbook、principle skill、验证生成器、/correct 和 /no-prose ]]></description>
-    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>REA docs - Reverse Engineer Anything</title>
-    <link>https://wiki.kelvin.ink/sources/REA-docs---Reverse-Engineer-Anything</link>
-    <guid>https://wiki.kelvin.ink/sources/REA-docs---Reverse-Engineer-Anything</guid>
-    <description><![CDATA[ REA 的 README：让 coding agent 通过 MCP 或 CLI 在没有 source code 的情况下查看 app、game 和 website，结论附 evidence 和 limitations ]]></description>
-    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
   </item>
     </channel>
   </rss>

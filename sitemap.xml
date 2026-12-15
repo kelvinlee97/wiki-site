@@ -45,7 +45,7 @@
     <lastmod>2026-12-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/concepts/Subagent</loc>
-    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/entities/Claude-Code</loc>
     <lastmod>2026-12-14T00:00:00.000Z</lastmod>
@@ -118,6 +118,9 @@
   </url><url>
     <loc>https://wiki.kelvin.ink/sources/Cursor-docs---Rules</loc>
     <lastmod>2026-12-03T00:00:00.000Z</lastmod>
+  </url><url>
+    <loc>https://wiki.kelvin.ink/sources/Diane-Sarkis---Folding-subagents-into-the-main-agent-loop</loc>
+    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/sources/Felix-Rieseberg---How-to-be-more-ambitious</loc>
     <lastmod>2026-12-05T00:00:00.000Z</lastmod>
@@ -242,6 +245,9 @@
     <loc>https://wiki.kelvin.ink/sources/Uber-Engineering---How-Uber-evals-1-million-agent-skill-invocations-a-month</loc>
     <lastmod>2026-12-05T00:00:00.000Z</lastmod>
   </url><url>
+    <loc>https://wiki.kelvin.ink/sources/William-Hu---Primitives-of-always-on-agents</loc>
+    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
+  </url><url>
     <loc>https://wiki.kelvin.ink/sources/pstack-docs---Foundational-Thinking</loc>
     <lastmod>2026-12-07T00:00:00.000Z</lastmod>
   </url><url>
@@ -282,7 +288,7 @@
     <lastmod>2026-12-15T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/topics/Agent-harness</loc>
-    <lastmod>2026-12-09T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-15T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://wiki.kelvin.ink/topics/Engineering-workflow</loc>
     <lastmod>2026-12-14T00:00:00.000Z</lastmod>
