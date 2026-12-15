@@ -10,7 +10,7 @@
     <link>https://wiki.kelvin.ink/sources/</link>
     <guid>https://wiki.kelvin.ink/sources/</guid>
     <description><![CDATA[ Agent harness Diane Sarkis - Folding subagents into the main agent loop: 把领域 subagent 收回单个主循环（skill 加工具）的条件和迁移做法，用 eval 逐个验证 William Hu - Primitives of always-on agents: 常驻 agent 靠事件唤醒短时运行；外围是 event inbox、timers、memory、permissions、outbox Anthropic - Building effective agents: workflow 与 agent 的区别、五种... ]]></description>
-    <pubDate>Tue, 15 Dec 2026 03:36:31 GMT</pubDate>
+    <pubDate>Tue, 15 Dec 2026 03:47:38 GMT</pubDate>
   </item><item>
     <title>Glossary</title>
     <link>https://wiki.kelvin.ink/Glossary</link>
@@ -33,7 +33,7 @@
     <title>首页</title>
     <link>https://wiki.kelvin.ink/</link>
     <guid>https://wiki.kelvin.ink/</guid>
-    <description><![CDATA[ Kelvin 的个人知识库，目前以 AI engineering 为主，也收投资和宏观。Kelvin 挑选来源，LLM 按 Karpathy 的 LLM Wiki 模式读完每一份，写成互相链接的中文页面，每条论断都链接到出处。第一次来可以先读 Synthesis 的总论点，或者从下面的主题页开始；还没有定论的问题都列在 Synthesis 的 Open tensions 里。 ]]></description>
+    <description><![CDATA[ Kelvin 的个人知识库，只收 IT engineering，目前以 AI engineering 为主。Kelvin 挑选来源，LLM 按 Karpathy 的 LLM Wiki 模式读完每一份，写成互相链接的中文页面，每条论断都链接到出处。第一次来可以先读 Synthesis 的总论点，或者从下面的主题页开始；还没有定论的问题都列在 Synthesis 的 Open tensions 里。 ]]></description>
     <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>Anthropic - Building effective agents</title>
