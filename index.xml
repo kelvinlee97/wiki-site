@@ -10,7 +10,25 @@
     <link>https://wiki.kelvin.ink/sources/</link>
     <guid>https://wiki.kelvin.ink/sources/</guid>
     <description><![CDATA[ Agent harness Diane Sarkis - Folding subagents into the main agent loop: 把领域 subagent 收回单个主循环（skill 加工具）的条件和迁移做法，用 eval 逐个验证 William Hu - Primitives of always-on agents: 常驻 agent 靠事件唤醒短时运行；外围是 event inbox、timers、memory、permissions、outbox Anthropic - Building effective agents: workflow 与 agent 的区别、五种... ]]></description>
-    <pubDate>Tue, 15 Dec 2026 03:47:38 GMT</pubDate>
+    <pubDate>Thu, 17 Dec 2026 09:53:08 GMT</pubDate>
+  </item><item>
+    <title>首页</title>
+    <link>https://wiki.kelvin.ink/</link>
+    <guid>https://wiki.kelvin.ink/</guid>
+    <description><![CDATA[ Kelvin 的个人知识库，只收 IT engineering，目前以 AI engineering 为主。Kelvin 挑选来源，LLM 按 Karpathy 的 LLM Wiki 模式读完每一份，写成互相链接的中文页面，每条论断都链接到出处。第一次来可以先读 Synthesis 的总论点，或者从下面的主题页开始；还没有定论的问题都列在 Synthesis 的 Open tensions 里。 ]]></description>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Addy Osmani - How I use Claude Code to build apps</title>
+    <link>https://wiki.kelvin.ink/sources/Addy-Osmani---How-I-use-Claude-Code-to-build-apps</link>
+    <guid>https://wiki.kelvin.ink/sources/Addy-Osmani---How-I-use-Claude-Code-to-build-apps</guid>
+    <description><![CDATA[ X Article：Addy Osmani 用 Claude Code 做游戏的 10 条用法，核心是把应用做成 Claude 能自己运行和验证的样子，人负责品味和风险判断 ]]></description>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Verification and rigor</title>
+    <link>https://wiki.kelvin.ink/topics/Verification-and-rigor</link>
+    <guid>https://wiki.kelvin.ink/topics/Verification-and-rigor</guid>
+    <description><![CDATA[ 证明 agent 产出是对的：eval、确定性控制、形式化和运行时验证、盲测消融 ]]></description>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>Glossary</title>
     <link>https://wiki.kelvin.ink/Glossary</link>
@@ -28,12 +46,6 @@
     <link>https://wiki.kelvin.ink/concepts/Subagent</link>
     <guid>https://wiki.kelvin.ink/concepts/Subagent</guid>
     <description><![CDATA[ 一个会话为旁支任务启动的 worker；有自己的 context，返回摘要；在循环里充当检查者 ]]></description>
-    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>首页</title>
-    <link>https://wiki.kelvin.ink/</link>
-    <guid>https://wiki.kelvin.ink/</guid>
-    <description><![CDATA[ Kelvin 的个人知识库，只收 IT engineering，目前以 AI engineering 为主。Kelvin 挑选来源，LLM 按 Karpathy 的 LLM Wiki 模式读完每一份，写成互相链接的中文页面，每条论断都链接到出处。第一次来可以先读 Synthesis 的总论点，或者从下面的主题页开始；还没有定论的问题都列在 Synthesis 的 Open tensions 里。 ]]></description>
     <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>Anthropic - Building effective agents</title>
@@ -112,18 +124,6 @@
     <link>https://wiki.kelvin.ink/entities/Claude-Code</link>
     <guid>https://wiki.kelvin.ink/entities/Claude-Code</guid>
     <description><![CDATA[ Anthropic 的 agentic 编码 CLI；plan mode、hook、设置、skill、后台会话、agent view、plugin、mod 和循环基本组件（/loop、/goal） ]]></description>
-    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Matt Pocock skills</title>
-    <link>https://wiki.kelvin.ink/entities/Matt-Pocock-skills</link>
-    <guid>https://wiki.kelvin.ink/entities/Matt-Pocock-skills</guid>
-    <description><![CDATA[ Matt Pocock 为编码 agent 做的开源 skill 集：基于 issue tracker 的 grill → spec → tickets → implement → review → retro，加上入口匝道和独立 skill ]]></description>
-    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Engineering workflow</title>
-    <link>https://wiki.kelvin.ink/topics/Engineering-workflow</link>
-    <guid>https://wiki.kelvin.ink/topics/Engineering-workflow</guid>
-    <description><![CDATA[ 用 agent 做软件：并行会话、AI-native SDLC、工单拆分，以及 pstack 和 Matt Pocock 的设计词汇 ]]></description>
     <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
   </item>
     </channel>

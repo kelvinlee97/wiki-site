@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr"><head><title>Addy Osmani - How I use Claude Code to build apps · Kelvin's LLM Wiki</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto Sans SC:wght@400;700&amp;family=Noto Sans SC:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Kelvin's LLM Wiki"/><meta property="og:title" content="Addy Osmani - How I use Claude Code to build apps · Kelvin's LLM Wiki"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Addy Osmani - How I use Claude Code to build apps · Kelvin's LLM Wiki"/><meta name="twitter:description" content="X Article：Addy Osmani 用 Claude Code 做游戏的 10 条用法，核心是把应用做成 Claude 能自己运行和验证的样子，人负责品味和风险判断"/><meta property="og:description" content="X Article：Addy Osmani 用 Claude Code 做游戏的 10 条用法，核心是把应用做成 Claude 能自己运行和验证的样子，人负责品味和风险判断"/><meta property="og:image:alt" content="X Article：Addy Osmani 用 Claude Code 做游戏的 10 条用法，核心是把应用做成 Claude 能自己运行和验证的样子，人负责品味和风险判断"/><meta property="twitter:domain" content="wiki.kelvin.ink"/><meta property="og:url" content="https://wiki.kelvin.ink/sources/Addy-Osmani---How-I-use-Claude-Code-to-build-apps"/><meta property="twitter:url" content="https://wiki.kelvin.ink/sources/Addy-Osmani---How-I-use-Claude-Code-to-build-apps"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="X Article：Addy Osmani 用 Claude Code 做游戏的 10 条用法，核心是把应用做成 Claude 能自己运行和验证的样子，人负责品味和风险判断"/><meta name="generator" content="Quartz"/><link href="../index.css" rel="stylesheet" type="text/css" spa-preserve/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  padding: 2rem;
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL2hvbWUvcnVubmVyL3dvcmsvbGxtLXdpa2kvbGxtLXdpa2kvLnF1YXJ0ei9xdWFydHovY29tcG9uZW50cy9zdHlsZXMiLCJzb3VyY2VzIjpbIm1lcm1haWQuaW5saW5lLnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFO0VBQ0E7O0FBR0Y7RUFDRTtFQUNBOztBQUdGO0VBQ0U7OztBQUtGO0VBQ0U7RUFDQTs7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7O0FBSUY7RUFDRTtFQUNBO0VBQ0EiLCJzb3VyY2VzQ29udGVudCI6WyIuZXhwYW5kLWJ1dHRvbiB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgZGlzcGxheTogZmxleDtcbiAgZmxvYXQ6IHJpZ2h0O1xuICBwYWRkaW5nOiAwLjRyZW07XG4gIG1hcmdpbjogMC4zcmVtO1xuICByaWdodDogMDsgLy8gTk9URTogcmlnaHQgd2lsbCBiZSBzZXQgaW4gbWVybWFpZC5pbmxpbmUudHNcbiAgY29sb3I6IHZhcigtLWdyYXkpO1xuICBib3JkZXItY29sb3I6IHZhcigtLWRhcmspO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gIGJvcmRlcjogMXB4IHNvbGlkO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIG9wYWNpdHk6IDA7XG4gIHRyYW5zaXRpb246IDAuMnM7XG5cbiAgJiA+IHN2ZyB7XG4gICAgZmlsbDogdmFyKC0tbGlnaHQpO1xuICAgIGZpbHRlcjogY29udHJhc3QoMC4zKTtcbiAgfVxuXG4gICY6aG92ZXIge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBib3JkZXItY29sb3I6IHZhcigtLXNlY29uZGFyeSk7XG4gIH1cblxuICAmOmZvY3VzIHtcbiAgICBvdXRsaW5lOiAwO1xuICB9XG59XG5cbnByZSB7XG4gICY6aG92ZXIgPiAuZXhwYW5kLWJ1dHRvbiB7XG4gICAgb3BhY2l0eTogMTtcbiAgICB0cmFuc2l0aW9uOiAwLjJzO1xuICB9XG59XG5cbiNtZXJtYWlkLWNvbnRhaW5lciB7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgY29udGFpbjogbGF5b3V0O1xuICB6LWluZGV4OiA5OTk7XG4gIGxlZnQ6IDA7XG4gIHRvcDogMDtcbiAgd2lkdGg6IDEwMHZ3O1xuICBoZWlnaHQ6IDEwMHZoO1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBkaXNwbGF5OiBub25lO1xuICBiYWNrZHJvcC1maWx0ZXI6IGJsdXIoNHB4KTtcbiAgYmFja2dyb3VuZDogcmdiYSgwLCAwLCAwLCAwLjUpO1xuXG4gICYuYWN0aXZlIHtcbiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7XG4gIH1cblxuICAmID4gI21lcm1haWQtc3BhY2Uge1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tbGlnaHQpO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgdG9wOiA1MCU7XG4gICAgbGVmdDogNTAlO1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlKC01MCUsIC01MCUpO1xuICAgIGhlaWdodDogODB2aDtcbiAgICB3aWR0aDogODB2dztcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRlbnQge1xuICAgICAgcGFkZGluZzogMnJlbTtcbiAgICAgIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgICAgIHRyYW5zZm9ybS1vcmlnaW46IDAgMDtcbiAgICAgIHRyYW5zaXRpb246IHRyYW5zZm9ybSAwLjFzIGVhc2U7XG4gICAgICBvdmVyZmxvdzogdmlzaWJsZTtcbiAgICAgIG1pbi1oZWlnaHQ6IDIwMHB4O1xuICAgICAgbWluLXdpZHRoOiAyMDBweDtcblxuICAgICAgcHJlIHtcbiAgICAgICAgbWFyZ2luOiAwO1xuICAgICAgICBib3JkZXI6IG5vbmU7XG4gICAgICB9XG5cbiAgICAgIHN2ZyB7XG4gICAgICAgIG1heC13aWR0aDogbm9uZTtcbiAgICAgICAgaGVpZ2h0OiBhdXRvO1xuICAgICAgfVxuICAgIH1cblxuICAgICYgPiAubWVybWFpZC1jb250cm9scyB7XG4gICAgICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gICAgICBib3R0b206IDIwcHg7XG4gICAgICByaWdodDogMjBweDtcbiAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICBnYXA6IDhweDtcbiAgICAgIHBhZGRpbmc6IDhweDtcbiAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICBib3JkZXItcmFkaXVzOiA2cHg7XG4gICAgICBib3gtc2hhZG93OiAwIDJweCA0cHggcmdiYSgwLCAwLCAwLCAwLjEpO1xuICAgICAgei1pbmRleDogMjtcblxuICAgICAgLm1lcm1haWQtY29udHJvbC1idXR0b24ge1xuICAgICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgICAgICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcbiAgICAgICAgd2lkdGg6IDMycHg7XG4gICAgICAgIGhlaWdodDogMzJweDtcbiAgICAgICAgcGFkZGluZzogMDtcbiAgICAgICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHQpO1xuICAgICAgICBjb2xvcjogdmFyKC0tZGFyayk7XG4gICAgICAgIGJvcmRlci1yYWRpdXM6IDRweDtcbiAgICAgICAgY3Vyc29yOiBwb2ludGVyO1xuICAgICAgICBmb250LXNpemU6IDE2cHg7XG4gICAgICAgIGZvbnQtZmFtaWx5OiB2YXIoLS1ib2R5Rm9udCk7XG4gICAgICAgIHRyYW5zaXRpb246IGFsbCAwLjJzIGVhc2U7XG5cbiAgICAgICAgJjpob3ZlciB7XG4gICAgICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgICAgfVxuXG4gICAgICAgICY6YWN0aXZlIHtcbiAgICAgICAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMXB4KTtcbiAgICAgICAgfVxuXG4gICAgICAgIC8vIFN0eWxlIHRoZSByZXNldCBidXR0b24gZGlmZmVyZW50bHlcbiAgICAgICAgJjpudGgtY2hpbGQoMikge1xuICAgICAgICAgIHdpZHRoOiBhdXRvO1xuICAgICAgICAgIHBhZGRpbmc6IDAgMTJweDtcbiAgICAgICAgICBmb250LXNpemU6IDE0cHg7XG4gICAgICAgIH1cbiAgICAgIH1cbiAgICB9XG4gIH1cbn1cbiJdfQ== */</style><script src="../prescript.js" type="application/javascript" spa-preserve></script><script type="application/javascript" spa-preserve>const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://wiki.kelvin.ink/index.xml"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://wiki.kelvin.ink/sources/Addy-Osmani---How-I-use-Claude-Code-to-build-apps-og-image.webp"/><meta property="og:image:url" content="https://wiki.kelvin.ink/sources/Addy-Osmani---How-I-use-Claude-Code-to-build-apps-og-image.webp"/><meta name="twitter:image" content="https://wiki.kelvin.ink/sources/Addy-Osmani---How-I-use-Claude-Code-to-build-apps-og-image.webp"/><meta property="og:image:type" content="image/.webp"/></head><body data-slug="sources/Addy-Osmani---How-I-use-Claude-Code-to-build-apps"><a class="skip-link" href="#main" data-router-ignore="true">跳到正文</a><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="..">Kelvin's LLM Wiki</a></h2><div class="spacer mobile-only"></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 1rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="搜索"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container" role="dialog" aria-modal="true" aria-label="搜索些什么"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>{let order=[\&quot;topics\&quot;,\&quot;concepts\&quot;,\&quot;entities\&quot;,\&quot;comparisons\&quot;,\&quot;synthesis\&quot;,\&quot;sources\&quot;];return a.isFolder!==b.isFolder?a.isFolder?-1:1:a.isFolder?order.indexOf(a.slugSegment)-order.indexOf(b.slugSegment):a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;})}&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>{let labels={topics:\&quot;\\u4E3B\\u9898\&quot;,concepts:\&quot;\\u6838\\u5FC3\\u6982\\u5FF5\&quot;,entities:\&quot;\\u6838\\u5FC3\\u5B9E\\u4F53\&quot;,comparisons:\&quot;\\u5BF9\\u6BD4\&quot;,synthesis:\&quot;\\u7EFC\\u5408\&quot;,sources:\&quot;\\u6765\\u6E90\&quot;};node.isFolder&amp;&amp;labels[node.slugSegment]&amp;&amp;(node.displayName=labels[node.slugSegment])}&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-28" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><main class="center" id="main"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">首页</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../sources/">来源</a></div></nav><h1 class="article-title">Addy Osmani - How I use Claude Code to build apps</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-17T00:00:00.000Z">2026年12月17日</time><span>10分钟阅读</span></p><details class="mobile-toc mobile-only"><summary>目录</summary><ul><li class="depth-0"><a href="#tldr">TL;DR</a></li><li class="depth-0"><a href="#关键论断">关键论断</a></li><li class="depth-1"><a href="#野心与第一条-prompt">野心与第一条 prompt</a></li><li class="depth-1"><a href="#让-claude-自己验证">让 Claude 自己验证</a></li><li class="depth-1"><a href="#人的判断放在哪里">人的判断放在哪里</a></li><li class="depth-1"><a href="#多个会话与-subagent">多个会话与 subagent</a></li><li class="depth-1"><a href="#长时间运行">长时间运行</a></li><li class="depth-0"><a href="#notable-quotes">Notable quotes</a></li><li class="depth-0"><a href="#快照说明">快照说明</a></li></ul></details></div></div><article class="popover-hint"><blockquote class="callout info" data-callout="info">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>来源 </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Addy Osmani · 2026-12-15 发布 · 2026-12-17 收录 · <a href="https://x.com/addyosmani/status/2132737146096353512" class="external">阅读原文<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+</div>
+</blockquote>
+<h2 id="tldr">TL;DR<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#tldr" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Addy Osmani 用 Claude Code 做了一个浏览器里的圣诞滑雪游戏 Shred The Halls，借它讲 10 条用法：一次就要整套构建，让 Claude 自己能运行和测试应用，用 artifact 做人的品味判断，让没看过构建过程的 subagent 来挑错，用 TLA+ 找时序 bug，把长任务放云端，把本地会话当收件箱，让它自己 compact，并让 Claude 搭自己的工具。他最强调的一条是把应用做成 Claude 能用的样子，好让它自己验证。这是一篇 X Article，带 17 张图和一段游戏预告片。</p>
+<h2 id="关键论断">关键论断<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#关键论断" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="野心与第一条-prompt">野心与第一条 prompt<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#野心与第一条-prompt" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>挑一个你觉得对 Claude 来说太大的任务，一次全要；第一条 prompt 写一段话，描述玩起来的感觉和优先级，不提框架或物理引擎，Claude 就能自己做那些小决定。写不出这段话，就让 Claude 采访你，回答不了的问题正是动手前该想清楚的。见 <a href="../topics/Working-with-AI#ambition-ladder" class="internal alias" data-slug="topics/Working-with-AI">Ambition ladder</a>。</li>
+<li>要求录一段演示或预告片，会逼 Claude 真的去用这个应用；还可以在做完后让它把成果再做好 5 到 10 倍。</li>
+</ul>
+<h3 id="让-claude-自己验证">让 Claude 自己验证<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#让-claude-自己验证" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>作者说只能记一条的话就记这条：给应用加上 seeded randomness、可逐步推进的时钟、autopilot，以及能直达各个状态的入口，Claude 就能自己玩。这个游戏不开渲染，36 局、约一小时的游玩 10 秒跑完，结果发现四个角色里有两个只要一直按上键就能赢得比赛。见 <a href="../topics/Verification-and-rigor#runtime-and-formal-verification" class="internal alias" data-slug="topics/Verification-and-rigor">Runtime and formal verification</a>。</li>
+<li>把启动和操作应用的方法写成 <code>.claude/skills/</code> 下的 verify skill，Claude 在 commit 前会先用它；桌面版可以在 Browser pane 里验证，终端里可以用 <code>/verify</code>。</li>
+<li>能度量之后再用 <code>/goal</code>：每轮结束由第二个模型检查目标是否达成，它只看得到对话，所以要让 Claude 把证据打印出来，并写明什么不能改。不要让 Claude 改测试：能改判定自己的检查，这个检查就失效了。见 <a href="../concepts/Agent-loop" class="internal alias" data-slug="concepts/Agent-loop">Agent loop</a>。</li>
+<li>TLA+ 适合找时序问题，Lean 适合证明对所有输入都成立的性质；两者检查的都是代码的模型，模型本身可能错，所以要读规则、要求复现。例子：TLA+ 用一个 18 行的模型发现，冲线后 3 秒庆祝期间暂停再 Restart，成绩不会保存，而 36 局自动试玩都没碰到，因为 autopilot 不会不耐烦。不想学 TLA+ 可以用 property test（fast-check、Hypothesis）。见 <a href="../topics/Verification-and-rigor#runtime-and-formal-verification" class="internal alias" data-slug="topics/Verification-and-rigor">Runtime and formal verification</a>。</li>
+</ul>
+<h3 id="人的判断放在哪里">人的判断放在哪里<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#人的判断放在哪里" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>品味问题不要靠计划决定，让 Claude 做一个 artifact（发布到私有链接的实时页面），比如同一时刻的三种镜头加滑块，再把选择复制成 prompt。作者的同事 Felix Rieseberg 改版网站时做了约 25 个原型、约 60 个 thread，大部分在手机上完成。Claude 能告诉你某个按键能跑赢雪崩，但这样算太简单还是刚好，要由人来判断。</li>
+<li>改动越危险，越需要人看：容易撤销的改动，测试通过就可以 merge；改变手感的改动，人要亲自试；改存档格式的改动，人要读代码。作者仍希望风险高的改动、以及会被其他代码照着写的模式，由人读过或通过 Claude 的证据核实。见 <a href="../concepts/AI-native-SDLC" class="internal alias" data-slug="concepts/AI-native-SDLC">AI-native SDLC</a>。</li>
+</ul>
+<h3 id="多个会话与-subagent">多个会话与 subagent<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#多个会话与-subagent" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>复杂的构建放进 Claude project：coordinator 是一段长期对话，把任务分给各个 thread（默认各跑在一台云端机器上），读它们的报告，并按项目指令决定什么时候打断你。终端里可以让一个会话充当 orchestrator，把任务交给各自 worktree 里的后台 subagent。见 <a href="../concepts/Parallel-agent-sessions" class="internal alias" data-slug="concepts/Parallel-agent-sessions">Parallel agent sessions</a>、<a href="../concepts/Git-worktree" class="internal alias" data-slug="concepts/Git-worktree">Git worktree</a>。</li>
+<li>作者说自己不需要一张 agent 组织架构图，单个 agent 往往就够，这篇文章的试玩全部在没有 subagent 的会话里完成。要用多个时，按任务决定给多少 context：旁支任务给全部（<code>/subtask</code>、<code>/fork</code>）；review 几乎不给，让没看过构建过程的新 subagent 去弄坏它（<code>/code-review</code>），超过三轮还在挑出问题就该重新考虑做法；大范围排查每个只给一片（workflow 脚本）。还要让它们反驳彼此，只输出能复现的发现。见 <a href="../concepts/Subagent" class="internal" data-slug="concepts/Subagent">Subagent</a>。</li>
+<li>本地会话可以当收件箱：终端里 <code>claude agents</code> 列出后台会话，桌面版里一个会话能读取其他会话并给它们发消息，回答「哪些会话需要我」。每个 worktree 配独立端口和数据库，避免一个会话验证的其实是另一个会话的改动。</li>
+</ul>
+<h3 id="长时间运行">长时间运行<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#长时间运行" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>云端会话在合上电脑后会继续跑，适合渲染这类没人需要盯着的工作；需要 VPN 或模拟器时，可以让某个 thread 在本机跑。离开前保护 main 分支、开 auto mode；云端 project 的 thread 不会应用仓库的 hook 和权限规则，所以要把必要的检查放进 CI，并尽量少给 secret。本地可以给不可逆的操作加 deny 规则，它在 auto mode 之前就生效。见 <a href="../concepts/Advisory-and-deterministic-controls" class="internal alias" data-slug="concepts/Advisory-and-deterministic-controls">Advisory and deterministic controls</a>。</li>
+<li>compact：当前 1M 模型默认在约 400k token 时 compact，作者建议不要动它。compact 之后文件还在，丢掉的是「为什么」这样的理由，所以在根 CLAUDE.md 里记下决定和原因。旁支问题用 <code>/btw</code>，走偏了用 <code>/rewind</code>；偏得太远就丢掉，让 Claude 写下学到的东西，换一个更好的第一段重新开始。见 <a href="../concepts/Context-window" class="internal alias" data-slug="concepts/Context-window">Context window</a>、<a href="../concepts/Agent-instruction-file" class="internal alias" data-slug="concepts/Agent-instruction-file">Agent instruction file</a>。</li>
+<li>同一个问题纠正两次就写成 lint 规则；漏掉一个 bug，就问哪个检查本该拦住它，连同修复一起补上；反复发同一条 prompt 就改成定时任务，第二天发现不该 merge 的 PR，就把 Claude 缺的东西补进 prompt。新模型发布时用 <code>/doctor prompt-audit</code> 找出可以删掉的旧指令。见 <a href="../concepts/Encode-lessons-in-structure" class="internal alias" data-slug="concepts/Encode-lessons-in-structure">Encode lessons in structure</a>。</li>
+<li>每次需要插手时，问自己「Claude 缺了什么」，下次补上，这样它下次就能在没有你的情况下走得更远。</li>
+</ul>
+<h2 id="notable-quotes">Notable quotes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#notable-quotes" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote>
+<p>如果一个改动能修改判定它自己的那个检查，这个检查就坏了。（原文：If a change can modify the check that judges it, the check is broken.）</p>
+</blockquote>
+<blockquote>
+<p>你仍然得亲自去玩。（原文：You do still have to play.）</p>
+</blockquote>
+<blockquote>
+<p>这个 bug 在 36 局测试里都没出现，因为 autopilot 从来不会不耐烦。（原文：This bug didn’t come up in any of the 36 test runs, because an autopilot never gets impatient.）</p>
+</blockquote>
+<h2 id="快照说明">快照说明<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#快照说明" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>用 X API 抓取（2026-12-17）。这条帖子本身只有一个指向 X Article 的链接，Raw source 正文是 <code>article.plain_text</code>。X API 会丢掉 10 个代码块（prompt 示例）、行内链接、图片、视频和作者图注，代码块的位置在正文里只剩空行。代码块的内容已和 X 的文章结构核对，都是 prompt 示例，没有额外论断。</li>
+<li>图片按文章里的实际顺序编号，存进 <code>raw/assets/</code>，列在 Raw source 的 <code>## Figures</code> 下。视频是 46.7 秒的游戏预告片，只有音乐和画面文字，没有语音，所以没有字幕可抓，视频文件也没有归档。</li>
+<li>Addy 在这个对话里回复其他账号的 3 条帖子只是道谢，已附在 Raw source 末尾；他没有接着文章往下写的自我回复。</li>
+<li>最后一张图是 Pangram 的「Human-Written」徽章（Human 97%），是作者展示的第三方分类器结果。</li>
+<li>文中链接的 Claude Code 文档和博客（Projects、goal、artifacts、workflows、Ship、mods 等）没有另外归档。</li>
+</ul></article><hr/><div class="page-footer"></div></main><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-21" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#tldr" data-for="tldr">TL;DR</a></li><li class="depth-0"><a href="#关键论断" data-for="关键论断">关键论断</a></li><li class="depth-1"><a href="#野心与第一条-prompt" data-for="野心与第一条-prompt">野心与第一条 prompt</a></li><li class="depth-1"><a href="#让-claude-自己验证" data-for="让-claude-自己验证">让 Claude 自己验证</a></li><li class="depth-1"><a href="#人的判断放在哪里" data-for="人的判断放在哪里">人的判断放在哪里</a></li><li class="depth-1"><a href="#多个会话与-subagent" data-for="多个会话与-subagent">多个会话与 subagent</a></li><li class="depth-1"><a href="#长时间运行" data-for="长时间运行">长时间运行</a></li><li class="depth-0"><a href="#notable-quotes" data-for="notable-quotes">Notable quotes</a></li><li class="depth-0"><a href="#快照说明" data-for="快照说明">快照说明</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>反向链接</h3><ul id="list-2" class="overflow"><li><a href="../sources/" class="internal">来源</a></li><li><a href="../topics/Verification-and-rigor" class="internal">Verification and rigor</a></li><li class="overflow-end"></li></ul></div></div><footer class="site-footer"><p>页面由 LLM 根据人挑选的来源编写和维护；论断附出处，细节以原文为准。</p><ul><li><a href="#quartz-root">回到顶部</a></li><li><a href="https://github.com/kelvinlee97">GitHub</a></li><li><a href="/index.xml">RSS</a></li></ul></footer></div></div></body><script type="application/javascript">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module">function f(i,e){if(!i)return;function r(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function t(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}i?.addEventListener("click",r),window.addCleanup(()=>i?.removeEventListener("click",r)),document.addEventListener("keydown",t),window.addCleanup(()=>document.removeEventListener("keydown",t))}function y(i){for(;i.firstChild;)i.removeChild(i.firstChild)}var h=class{constructor(e,r){this.container=e;this.content=r;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),r=this.onMouseMove.bind(this),t=this.onMouseUp.bind(this),o=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",r),document.addEventListener("mouseup",t),window.addEventListener("resize",o),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",r),()=>document.removeEventListener("mouseup",t),()=>window.removeEventListener("resize",o))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let r=this.createButton("+",()=>this.zoom(.1)),t=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(t),e.appendChild(o),e.appendChild(r),this.container.appendChild(e)}createButton(e,r){let t=document.createElement("button");return t.textContent=e,t.className="mermaid-control-button",t.addEventListener("click",r),window.addCleanup(()=>t.removeEventListener("click",r)),t}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}zoom(e){let r=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),t=this.content.getBoundingClientRect(),o=t.width/2,n=t.height/2,c=r-this.scale;this.currentPan.x-=o*c,this.currentPan.y-=n*c,this.scale=r,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){this.scale=1;let e=this.content.querySelector("svg");this.currentPan={x:e.getBoundingClientRect().width/2,y:e.getBoundingClientRect().height/2},this.updateTransform()}},C=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],E;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;E||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let r=E.default,t=new WeakMap;for(let n of e)t.set(n,n.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let a=t.get(s);a&&(s.innerHTML=a)}let n=C.reduce((s,a)=>(s[a]=window.getComputedStyle(document.documentElement).getPropertyValue(a),s),{}),c=document.documentElement.getAttribute("saved-theme")==="dark";r.initialize({startOnLoad:!1,securityLevel:"loose",theme:c?"dark":"base",themeVariables:{fontFamily:n["--codeFont"],primaryColor:n["--light"],primaryTextColor:n["--darkgray"],primaryBorderColor:n["--tertiary"],lineColor:n["--darkgray"],secondaryColor:n["--secondary"],tertiaryColor:n["--tertiary"],clusterBkg:n["--light"],edgeLabelBackground:n["--highlight"]}}),await r.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let n=0;n<e.length;n++){let v=function(){let g=l.querySelector("#mermaid-space"),m=l.querySelector(".mermaid-content");if(!m)return;y(m);let w=c.querySelector("svg").cloneNode(!0);m.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new h(g,m)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},c=e[n],s=c.parentElement,a=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(a),L=a.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),f(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="../postscript.js" type="module"></script></html>
