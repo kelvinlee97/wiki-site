@@ -10,7 +10,7 @@
     <link>https://wiki.kelvin.ink/sources/</link>
     <guid>https://wiki.kelvin.ink/sources/</guid>
     <description><![CDATA[ Agent harness Diane Sarkis - Folding subagents into the main agent loop: 把领域 subagent 收回单个主循环（skill 加工具）的条件和迁移做法，用 eval 逐个验证 William Hu - Primitives of always-on agents: 常驻 agent 靠事件唤醒短时运行；外围是 event inbox、timers、memory、permissions、outbox Anthropic - Building effective agents: workflow 与 agent 的区别、五种... ]]></description>
-    <pubDate>Thu, 17 Dec 2026 09:53:08 GMT</pubDate>
+    <pubDate>Thu, 17 Dec 2026 09:56:24 GMT</pubDate>
   </item><item>
     <title>首页</title>
     <link>https://wiki.kelvin.ink/</link>
@@ -22,6 +22,12 @@
     <link>https://wiki.kelvin.ink/sources/Addy-Osmani---How-I-use-Claude-Code-to-build-apps</link>
     <guid>https://wiki.kelvin.ink/sources/Addy-Osmani---How-I-use-Claude-Code-to-build-apps</guid>
     <description><![CDATA[ X Article：Addy Osmani 用 Claude Code 做游戏的 10 条用法，核心是把应用做成 Claude 能自己运行和验证的样子，人负责品味和风险判断 ]]></description>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Anthropic - How Anthropic&#039;s engineers turn ideas into AI agents</title>
+    <link>https://wiki.kelvin.ink/sources/Anthropic---How-Anthropic's-engineers-turn-ideas-into-AI-agents</link>
+    <guid>https://wiki.kelvin.ink/sources/Anthropic---How-Anthropic's-engineers-turn-ideas-into-AI-agents</guid>
+    <description><![CDATA[ Anthropic FDE 团队的企业 agent 落地 playbook：五个阶段、13 个步骤，从筛选 use case、discovery 和设计，到 eval、hillclimbing 和 production shadow mode，再到 go-live 签核和上线后维护 ]]></description>
     <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>Verification and rigor</title>
@@ -118,12 +124,6 @@
     <link>https://wiki.kelvin.ink/concepts/Skill</link>
     <guid>https://wiki.kelvin.ink/concepts/Skill</guid>
     <description><![CDATA[ 受版本控制的 SKILL.md，正文只在被调用时加载；打包流程和组织知识；一种建议性控制 ]]></description>
-    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Claude Code</title>
-    <link>https://wiki.kelvin.ink/entities/Claude-Code</link>
-    <guid>https://wiki.kelvin.ink/entities/Claude-Code</guid>
-    <description><![CDATA[ Anthropic 的 agentic 编码 CLI；plan mode、hook、设置、skill、后台会话、agent view、plugin、mod 和循环基本组件（/loop、/goal） ]]></description>
     <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
   </item>
     </channel>
