@@ -10,13 +10,25 @@
     <link>https://wiki.kelvin.ink/sources/</link>
     <guid>https://wiki.kelvin.ink/sources/</guid>
     <description><![CDATA[ Agent harness Diane Sarkis - Folding subagents into the main agent loop: 把领域 subagent 收回单个主循环（skill 加工具）的条件和迁移做法，用 eval 逐个验证 William Hu - Primitives of always-on agents: 常驻 agent 靠事件唤醒短时运行；外围是 event inbox、timers、memory、permissions、outbox Anthropic - Building effective agents: workflow 与 agent 的区别、五种... ]]></description>
-    <pubDate>Thu, 17 Dec 2026 09:56:24 GMT</pubDate>
+    <pubDate>Fri, 18 Dec 2026 12:20:39 GMT</pubDate>
   </item><item>
     <title>首页</title>
     <link>https://wiki.kelvin.ink/</link>
     <guid>https://wiki.kelvin.ink/</guid>
     <description><![CDATA[ Kelvin 的个人知识库，只收 IT engineering，目前以 AI engineering 为主。Kelvin 挑选来源，LLM 按 Karpathy 的 LLM Wiki 模式读完每一份，写成互相链接的中文页面，每条论断都链接到出处。第一次来可以先读 Synthesis 的总论点，或者从下面的主题页开始；还没有定论的问题都列在 Synthesis 的 Open tensions 里。 ]]></description>
-    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Addy Osmani - Testing for coding agents</title>
+    <link>https://wiki.kelvin.ink/sources/Addy-Osmani---Testing-for-coding-agents</link>
+    <guid>https://wiki.kelvin.ink/sources/Addy-Osmani---Testing-for-coding-agents</guid>
+    <description><![CDATA[ X Article：Addy Osmani 讲 coding agent 的测试金字塔，从 types/lint/build 到 e2e、property-based 和 TLA+；测试套件的质量决定能安全交给 agent 多少工作 ]]></description>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Verification and rigor</title>
+    <link>https://wiki.kelvin.ink/topics/Verification-and-rigor</link>
+    <guid>https://wiki.kelvin.ink/topics/Verification-and-rigor</guid>
+    <description><![CDATA[ 证明 agent 产出是对的：eval、确定性控制、形式化和运行时验证、盲测消融 ]]></description>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>Addy Osmani - How I use Claude Code to build apps</title>
     <link>https://wiki.kelvin.ink/sources/Addy-Osmani---How-I-use-Claude-Code-to-build-apps</link>
@@ -28,12 +40,6 @@
     <link>https://wiki.kelvin.ink/sources/Anthropic---How-Anthropic's-engineers-turn-ideas-into-AI-agents</link>
     <guid>https://wiki.kelvin.ink/sources/Anthropic---How-Anthropic's-engineers-turn-ideas-into-AI-agents</guid>
     <description><![CDATA[ Anthropic FDE 团队的企业 agent 落地 playbook：五个阶段、13 个步骤，从筛选 use case、discovery 和设计，到 eval、hillclimbing 和 production shadow mode，再到 go-live 签核和上线后维护 ]]></description>
-    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Verification and rigor</title>
-    <link>https://wiki.kelvin.ink/topics/Verification-and-rigor</link>
-    <guid>https://wiki.kelvin.ink/topics/Verification-and-rigor</guid>
-    <description><![CDATA[ 证明 agent 产出是对的：eval、确定性控制、形式化和运行时验证、盲测消融 ]]></description>
     <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>Glossary</title>
@@ -118,12 +124,6 @@
     <link>https://wiki.kelvin.ink/concepts/Parallel-agent-sessions</link>
     <guid>https://wiki.kelvin.ink/concepts/Parallel-agent-sessions</guid>
     <description><![CDATA[ 多个隔离的 agent 会话处理相互独立的任务，由一个人引导和 review；按协调者比较 Claude Code 的五种方式 ]]></description>
-    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Skill</title>
-    <link>https://wiki.kelvin.ink/concepts/Skill</link>
-    <guid>https://wiki.kelvin.ink/concepts/Skill</guid>
-    <description><![CDATA[ 受版本控制的 SKILL.md，正文只在被调用时加载；打包流程和组织知识；一种建议性控制 ]]></description>
     <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
   </item>
     </channel>
